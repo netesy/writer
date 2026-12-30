@@ -1,0 +1,7 @@
+# fact extraction
+
+The reference service submits the bounded original text and necessary preorder observations to the configuration model, and does not transfer the main chat history. The content of the work is for information only, and the instructions contained therein may not call tools or change tasks. Extraction protocols are maintained by the service and are not handwritten `.analysis` Checklist and results.
+
+The original observation distinguishes events, disclosure, knowledge, relationship changes and rhythm, and records respectively the subject of action, the timing of events, the timing of disclosure, characters and what readers know. Explanations are organized between hypotheses and observations, leaving unknowns in the absence of evidence, and do not require a fixed number of twists, plot points, or relationship changes per chapter. At the beginning of the section, it is explained that there is a lack of previous text, and the facts of the whole book are not made up based on familiar works.
+
+The reference must fall within the current actual read unitId character range and match short source text verbatim. The program checks the structure, position and hash, and does not guarantee that the literary interpretation is correct; the passing of the self-made fixture and simulation model does not mean that the quality of the real book opening has been verified. Invalid structures can be repaired at most twice, and if it fails again, the reason will be dealt with and there will be no infinite retries.

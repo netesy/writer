@@ -1,0 +1,17 @@
+export function memoryIndex(title: string, documents: readonly MemoryDocument[], changes: readonly PreparedMemory[]): string {
+  const files = new Map(documents.map(doc => [doc.relPath, doc.text]))
+  for (const change of changes) if (change.changed) files.set(change.relPath, change.content)
+  const lines = [`# ${title}`, '']
+  for (const rel of [...files.keys()].sort()) {
+    const parsed = parseDocument(files.get(rel)!)
+    if (!parsed.ok) throw new MemoryWriteError(`Memory entry parsing failed:${rel}`)
+    const f = parsed.data.fields
+    const filename = path.posix.basename(rel)
+    const name = typeof f['Name'] === 'string' ? f['Name'] : filename.replace(/\.md$/, '')
+    const details = [typeof f['Description'] === 'string' ? f['Description'] : undefined,
+      typeof f['class'] === 'string' ? `Class:${f['class']}` : 'old format memory',
+      typeof f['Source'] === 'string' ? `Source:${f['Source']}` : undefined].filter(Boolean)
+    lines.push(`- [${name}](${filename}) — ${details.join('|')}`)
+  }
+  return `${lines.join('\n')}\n`
+}

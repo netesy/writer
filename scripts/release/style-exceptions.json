@@ -1,0 +1,44 @@
+[
+  {
+    "file": "packages/core/src/memory/author.ts",
+    "check": "strength",
+    "from": 2,
+    "allow": 1,
+    "reason": "The name must not be moved in for index etc. verification memory/write.ts, shared between the author and the writer of this book. Constraints are still enforced and regression tested; scope is now explicitly declared, labels are made optional according to the approved scheme, and attribution verification is not assumed."
+  },
+  {
+    "file": "packages/core/src/memory/book.ts",
+    "check": "strength",
+    "from": 2,
+    "allow": 1,
+    "reason": "Names must not be moved in for common validation such as indexes memory/write.ts; The path in this book continues to call the same verification, and the new coverage and expired update constraints are stricter without lowering the requirements."
+  },
+  {
+    "file": "packages/core/src/impact/index.ts",
+    "check": "strength",
+    "from": 3,
+    "allow": 2,
+    "reason": "Use instead TypeScript After syntax parsing, the repeated counting of required literals in the two type declarations is eliminated; the runtime requirements and the content of this document have not been relaxed."
+  },
+  {
+    "file": "packages/core/src/outline/parse.ts",
+    "check": "strength",
+    "from": 3,
+    "allow": 1,
+    "reason": "After switching to syntax parsing, the misrecognition of regular expressions by the old string scanner is eliminated; the constraint parsing rules and prompt words have not been modified."
+  },
+  {
+    "file": "packages/bundle/src/gates.ts",
+    "check": "strength",
+    "from": 2,
+    "allow": 1,
+    "reason": "Ordinary relative paths are no longer required by plugins to include books id, hand back the original permissions of the host; in the book warehouse“bookid Must have been discovered in Bookshelf Scan”Still retained."
+  },
+  {
+    "file": "packages/core/src/reference/analysis.ts",
+    "check": "ratio",
+    "from": 1,
+    "allow": 0.024,
+    "reason": "Scan the runtime prompt word constants that were originally missed, including the complete output protocol; maintain the existing content and protocol, and record the actual sentence length after expanding the scanning range."
+  }
+]

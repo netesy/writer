@@ -1,0 +1,11 @@
+- insert:
+    - id: webnovel
+      name: '@netesy/writer'
+    - id: webnovel-embeddings
+      name: '@netesy/writer-retrieval'
+    - id: webnovel-scenes
+      name: '@netesy/writer-retrieval/scenes'
+    - id: webnovel-reranking
+      name: '@netesy/writer-retrieval/reranking'
+    - id: webnovel-graph
+      name: '@netesy/writer-retrieval/graph'

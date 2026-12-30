@@ -1,0 +1,53 @@
+function factOps(bookRoot: string, sections: readonly FactSection[], chapter: ChapterKey, mode: SettlementMode): readonly FileOp[] {
+  const ops: FileOp[] = []
+  const chapterLabel = `No.${String(chapter.Chapter).padStart(4, '0')}Chapter`
+  const source = paths.final chapter(chapter.volume, chapter.Chapter, chapter.Chapter name)
+  for (const section of sections) {
+    assertSegment(section.module, 'World book module name')
+    assertSegment(section.title, 'World book entry name')
+    const moduleDir = path.join(bookRoot, 'world book', section.module)
+    if (!fs.existsSync(moduleDir) || !fs.statSync(moduleDir).isDirectory()) {
+      throw new Error(`World Book Module "${section.module}"Doesn't exist, don't guess the module."`)
+    }
+    const rel = `world book/${section.module}/${section.title}.md`
+    const existing = readExisting(bookRoot, rel)
+    if (existing === null) {
+      if (mode === 'Correction') throw new Error(`The World Book correction target entry does not exist:${rel}`)
+      ops.push({
+        relPath: rel,
+        content: serializeDocument(
+          {
+            Name: section.title,
+            Type: section.module,
+            nature: 'facts',
+            Status: 'Already a fact',
+            Source: source,
+            version: 1,
+          },
+          section.body,
+          ['Name', 'Type', 'nature', 'Status', 'Source', 'version'],
+        ),
+      })
+      continue
+    }
+    const doc = parseDocument(existing)
+    if (!doc.ok) throw new Error(`World Book entry parsing failed:${rel}——${doc.detail}`)
+    const parent = extractVersionFields(doc.data.fields).version
+    const generator = mode === 'Correction' ? 'Compensation for eating books' : 'Facts settled'
+    const fields = applyVersionFields(
+      { ...doc.data.fields },
+      parent === null ? initialVersion(generator) : bumpVersion(parent, generator),
+    )
+    const appended = `${doc.data.body.replace(/\n+$/, '')}\n\n### facts@${chapterLabel}\nSource:${source}\n${section.body}\n`
+    ops.push({ relPath: rel, content: serializeDocument(fields, mode === 'Correction' ? section.body : appended) })
+  }
+  return ops
+}
+
+function readExisting(root: string, relPath: string): string | null {
+  try {
+    return fs.readFileSync(path.join(root, relPath), 'utf-8')
+  } catch {
+    return null
+  }
+}

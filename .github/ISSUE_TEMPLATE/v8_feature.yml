@@ -1,0 +1,25 @@
+name: v8 Feature or documentation suggestions
+description: Description DSH Workbench usage issues, expectations, or documentation failure procedures.
+labels: ['version:v8']
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [Feature suggestions, Documentation issues]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Usage scenarios and problems
+      description: For documentation issues, please attach the path, version used and invalidation steps.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected results and impact
+      description: If there are compatibility, data migration or fees involved, please explain.
+    validations:
+      required: true

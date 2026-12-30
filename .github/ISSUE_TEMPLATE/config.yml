@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Product homepage and documentation
+    url: https://netesy.github.io/writer/
+    about: Please check the product site first for installation, model configuration and writing tutorials.
+  - name: Use communication
+    url: https://github.com/netesy/writer/discussions
+    about: For usage questions and creative communication, please go to Discussions.
+  - name: Private Security Report
+    url: https://github.com/netesy/writer/security/advisories/new
+    about: Please report security vulnerabilities privately and do not publish secret values ​​or private works.

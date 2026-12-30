@@ -1,0 +1,5 @@
+# DSH settings.yaml Example of main model options. Please replace it with the actual one you created in the model settings ID.
+# Do not leave these two placeholders as callable models, and do not write the keys into this file.
+agent-default-model:
+  provider: '<provider-id>'
+  model: '<model-id>'
