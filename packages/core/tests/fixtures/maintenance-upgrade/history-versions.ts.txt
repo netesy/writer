@@ -1,0 +1,34 @@
+export function extractVersionFields(fields: Readonly<Record<string, unknown>>): {
+  readonly version: number | null
+  readonly parent version: number | null
+  readonly Generate module: string | null
+  readonly Source snapshot: unknown
+} {
+  return {
+    version: typeof fields['version'] === 'number' ? fields['version'] : null,
+    parent version: typeof fields['parent version'] === 'number' ? fields['parent version'] : null,
+    Generate module: typeof fields['Generate module'] === 'string' ? fields['Generate module'] : null,
+    Source snapshot: fields['Source snapshot'] ?? null,
+  }
+}
+
+export function applyVersionFields(
+  fields: Readonly<Record<string, unknown>>,
+  v: VersionProtocol,
+): Record<string, unknown> {
+  return {
+    ...fields,
+    version: v.version,
+    parent version: v.parent version,
+    Generate module: v.Generate module,
+    Source snapshot: v.Source snapshot,
+  }
+}
+
+export function initialVersion(Generate module: string, Source snapshot: unknown = null): VersionProtocol {
+  return { version: 1, parent version: null, Generate module, Source snapshot }
+}
+
+export function bumpVersion(parentVersion: number, Generate module: string, Source snapshot: unknown = null): VersionProtocol {
+  return { version: parentVersion + 1, parent version: parentVersion, Generate module, Source snapshot }
+}

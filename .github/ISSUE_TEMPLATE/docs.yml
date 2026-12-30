@@ -1,0 +1,21 @@
+name: Documentation issues
+description: Report bugs in installation, commands, or tutorials.
+title: '[Docs] '
+labels: [documentation]
+body:
+  - type: dropdown
+    id: product_line
+    attributes:
+      label: product line
+      options:
+        - v6(Claude Code / master)
+        - v8(DSH Writer / v8)
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Document link, version used and error steps
+      description: Explain expected results vs. actual results, do not paste keys or private works.
+    validations:
+      required: true

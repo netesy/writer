@@ -1,0 +1,104 @@
+/**
+ * Book warehouse path(Format specification §2)with path whitelist(mechanism B2).
+ *
+ * Specification is law:The directory tree starts with docs/book-format.md as the only basis;
+ * Enter path fields(Chapter name, item name)Always whitelist verification,Prevent path injection.
+ */
+
+export interface RepoPaths {
+  readonly root: string
+}
+
+export const LEDGER_KINDS = ['story line', 'character arc', 'Commitment', 'clues'] as const
+export const LEDGER_NAMES = [...LEDGER_KINDS, 'timeline'] as const
+export const MEMORY_KINDS = ['style of writing', 'decision making', 'dialogue', 'inspiration'] as const
+export type LedgerName = (typeof LEDGER_NAMES)[number]
+export type MemoryKind = (typeof MEMORY_KINDS)[number]
+
+/** English volume number mapping(Global unique constant;The ledger interval is shared with volume layout and volume line analysis.,Task21 B2). */
+export const CN_NUMERAL: Readonly<Record<string, number>> = {
+  one: 1, two: 2, two: 2, three: 3, Four: 4, five: 5, Six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+}
+
+/** Directory tree constants(Format specification §2.1). */
+export const LAYOUT = {
+  contract: 'work contract',
+  Conception: 'Conception',
+  outline: 'outline',
+  Volume planning: (volume: number) => `outline/Volume planning/volume${pad(volume)}`,
+  world book: 'world book',
+  Finalize: (volume: number) => `Finalize/volume${pad(volume)}`,
+  ledger: 'ledger',
+  book memory: 'book memory',
+  Draft area: 'Draft area',
+} as const
+
+/** Draft area subdirectory(Format specification §9.1,Seven items can be discarded). */
+export const DRAFT_DIRS = [
+  'Chapter details', 'draft', 'Material package', 'review', 'Final preparation', 'batch', 'proposal',
+] as const
+
+export function pad(n: number): string {
+  return String(n).padStart(2, '0')
+}
+
+/** Chapter number four digits(Format specification §2.2). */
+export function chapterNo(n: number): string {
+  return String(n).padStart(4, '0')
+}
+
+/** Windows reserved name(View without extension). */
+const RESERVED = new Set([
+  'CON', 'PRN', 'AUX', 'NUL',
+  ...Array.from({ length: 1 }, () => '').slice(0, 0),
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => [`COM${i}`, `LPT${i}`]),
+])
+
+/** Path segment whitelist verification(mechanism B2):Illegal characters, reserved names, length, leading and trailing blanks. */
+export function validateSegment(name: string): ReadonlyArray<string> {
+  const problems: string[] = []
+  if (name !== name.trim()) problems.push('Includes leading and trailing spaces')
+  if (name.length === 0) problems.push('is empty')
+  if (name.length > 100) problems.push('exceed 100 character')
+  if (/[\x00-\x1f<>:"/\\|?*]/.test(name)) problems.push('Contains illegal characters(control character or <>:"/\\|?*)')
+  if (name === '.' || name === '..') problems.push('Reserve segments for paths')
+  if (RESERVED.has(name.toUpperCase())) problems.push('Reserved name for the system')
+  if (/[. ]$/.test(name)) problems.push('End with dot or space(Windows not allowed)')
+  return problems
+}
+
+/** Assertive check:If it is illegal, an error will be thrown.(Writer entrance unified call). */
+export function assertSegment(name: string, field: string): void {
+  const problems = validateSegment(name)
+  if (problems.length > 0) {
+    throw new Error(`Path field "${field}"Illegal:${problems.join(';')}. Please change the name`)
+  }
+}
+
+/** Common path construction(Relative to Shucanggen,forward slash). */
+export const paths = {
+  contract: () => 'work contract/contract.md',
+  Idea Snapshot: () => 'Conception/Idea Snapshot.md',
+  Story skeleton: () => 'outline/Story skeleton.md',
+  Volume layout: () => 'outline/Volume layout.md',
+  outline: (volume: number) => `${LAYOUT.Volume planning(volume)}/outline.md`,
+  planning timeline: (volume: number) => `${LAYOUT.Volume planning(volume)}/planning timeline.md`,
+  recent window: (volume: number) => `${LAYOUT.Volume planning(volume)}/recent window.md`,
+  Confirm details: (volume: number, Chapter: number, Chapter name: string) =>
+    `${LAYOUT.Volume planning(volume)}/Chapter details/${chapterNo(Chapter)}-${Chapter name}.md`,
+  Chapter summary: (volume: number, Chapter: number, Chapter name: string) =>
+    `${LAYOUT.Volume planning(volume)}/Chapter summary/${chapterNo(Chapter)}-${Chapter name}.md`,
+  Volume summary: (volume: number) => `${LAYOUT.Volume planning(volume)}/Volume summary.md`,
+  final chapter: (volume: number, Chapter: number, Chapter name: string) =>
+    `${LAYOUT.Finalize(volume)}/${chapterNo(Chapter)}-${Chapter name}.md`,
+  ledger: (name: LedgerName) => `ledger/${name}.md`,
+  /** @deprecated old format(One file per category)Read side compatible;New writes go Book memory entries/Memory index for this book. */
+  memory: (class: MemoryKind) => `book memory/${class}.md`,
+  Book memory entries: (name: string) => `book memory/${name}.md`,
+  Book memory index: () => 'book memory/Index.md',
+  Candidate outline: (volume: number, Chapter name: string) => `Draft area/Chapter details/volume${pad(volume)}-${Chapter name}.md`,
+  Material package catalog: (volume: number, Chapter name: string) => `Draft area/Material package/volume${pad(volume)}-${Chapter name}`,
+  Draft directory: (volume: number, Chapter name: string) => `Draft area/draft/volume${pad(volume)}-${Chapter name}`,
+  Pending package catalog: (volume: number, Chapter name: string) => `Draft area/Final preparation/volume${pad(volume)}-${Chapter name}`,
+  Audit records: (volume: number, Chapter name: string) => `Draft area/review/volume${pad(volume)}-${Chapter name}.json`,
+} as const

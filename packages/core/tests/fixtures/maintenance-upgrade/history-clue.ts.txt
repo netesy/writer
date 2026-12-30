@@ -1,0 +1,54 @@
+export function checkLedgerSectionFields(section: LedgerSection): void {
+  const status = extractField(section.body, 'Status')
+  const at = sectionLine.get(section) ?? null
+  const name = `Entry "${section.kind}/${section.title}"`
+  const allowed = section.kind === 'clues'
+    ? ['Buried', 'Shown', 'Received', 'abandoned']
+    : ['In progress', 'Cashed', 'ended', 'Abandoned']
+  if (status === null) parseFail('Ledger changes', at, `${name}Missing status field`, 'Add a line below the entry "- Status:<legal value>"', allowed)
+  const plannedFrom = extractField(section.body, 'Plan source')
+  if (plannedFrom === null) parseFail('Ledger changes', at, `${name}Planning source field missing`, 'Add a line "- Plan source:<skeleton/References to syllabus entries>”; for new ones in this chapter, write “New in this chapter”')
+  const candidateType = extractField(section.body, 'Type')
+  if (candidateType !== null && candidateType !== section.kind) {
+    parseFail('Ledger changes', at, `${name}Type "${candidateType}"Inconsistent with classification`, `Delete the "type" line, or change it to "${section.kind}"`)
+  }
+  if (!allowed.includes(status)) parseFail('Ledger changes', at, `${name}Status is illegal"${status}"`, 'Change "status" to one of the legal values', allowed)
+  if (section.kind === 'clues') {
+    if (extractField(section.body, 'embedding point') === null) parseFail('Ledger changes', at, `clue "${section.title}"Lack of embedding points`, 'Add a line "- Buried point: No.NNNNchapter"')
+    if (extractField(section.body, 'Expected redemption range') === null) parseFail('Ledger changes', at, `clue "${section.title}"Lack of expected redemption range`, 'Add a line "- Expected redemption interval: No.N-Mchapter"')
+    if (status === 'abandoned' && extractField(section.body, 'Reason for giving up') === null) parseFail('Ledger changes', at, `clue "${section.title}"Abandoned but lacks a reason for abandonment`, 'Add a line "- Reason for abandonment:<a word>"')
+  }
+}
+
+function ledgerBlock(section: LedgerSection, chapter: ChapterKey, source: string, decision: string): string {
+  checkLedgerSectionFields(section)
+  const status = extractField(section.body, 'Status')!
+  const plannedFrom = extractField(section.body, 'Plan source')!
+  const name = extractField(section.body, 'Name') ?? section.title
+  const details = stripFields(section.body, ['Name', 'Type', 'Status', 'Plan source', 'Actual landing point', 'Source', 'record of decision'])
+  return [
+    `## ${section.title}`,
+    `Name:${name}`,
+    `Type:${section.kind}`,
+    `Status:${status}`,
+    `Plan source:${plannedFrom}`,
+    `Actual landing point:${paths.final chapter(chapter.volume, chapter.Chapter, chapter.Chapter name)}`,
+    `Source:${source}`,
+    `Judgment record:${decision}`,
+    '### Text',
+    details || '(no text)',
+    '',
+  ].filter((line) => line !== '').join('\n') + '\n'
+}
+
+function extractField(body: string, field: string): string | null {
+  const escaped = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const match = body.match(new RegExp(`(?:^|\\n)\\s*(?:[-*]\\s*)?${escaped}[::]\\s*(.+?)\\s*$`, 'm'))
+  return match?.[1]?.trim() || null
+}
+
+function stripFields(body: string, fields: readonly string[]): string {
+  const escaped = fields.map((field) => field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
+  const pattern = new RegExp(`^\\s*(?:[-*]\\s*)?(?:${escaped})[::].*$`)
+  return body.split('\n').filter((line) => !pattern.test(line)).join('\n').trim()
+}

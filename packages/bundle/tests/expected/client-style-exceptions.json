@@ -1,0 +1,20 @@
+{
+  "packages/bundle/src/client/editor/editor.css": {
+    ".webnovel .nw-focus .cm-collab-pending: animation: ed-sweep 1.8s ease-in-out infinite": "Cyclic scanning while waiting for the master control to reply;DSH Only provide duration for a single transition token, turn off when reducing dynamic effects",
+    ".webnovel .nw-focus .cm-collab-spinner .cm-icon: animation: ed-spin 1s linear infinite": "Processing loops (CodeMirror in parts HTML, cannot be used React of StateDot); turn off when reducing dynamic effects",
+    ".webnovel .nw-focus .is-queued .cm-collab-spinner .cm-icon: animation-duration: 2.4s": "The queuing state slows down the circle to distinguish it from the processing, which is also a loop animation."
+  },
+  "packages/bundle/src/client/layout-swap.css": {
+    "html[data-webnovel-swap] div:has(> [data-rightbar-col]):not([data-rightbar-collapsed]):not([data-rightbar-fullscreen]) > div:has(+ [data-rightbar-col]): element: html[data-webnovel-swap] div:has(> [data-rightbar-col]):not([data-rightbar-collapsed]):not([data-rightbar-fullscreen]) > div:has(+ [data-rightbar-col])": "The two columns can be interchanged only by pressing DSH The middle column of the shell's grid structure is selected, and the shell nodes have no class names; the rules only take effect when interchange is turned on and will not fall on primitives.",
+    "html[data-webnovel-swap][data-windows-titlebar] div:has(> [data-rightbar-col]):not([data-rightbar-collapsed]):not([data-rightbar-fullscreen]) > div:has(+ [data-rightbar-col]): element: html[data-webnovel-swap][data-windows-titlebar] div:has(> [data-rightbar-col]):not([data-rightbar-collapsed]):not([data-rightbar-fullscreen]) > div:has(+ [data-rightbar-col])": "Same as above,Windows Center column rounded corners under title bar"
+  },
+  "packages/bundle/src/client/styles.css": {
+    ".nw-native-workspaces>*: element: .nw-native-workspaces>*": "What is rendered in the workspace tag is DSH The slot root node in the sidebar of the native workspace has no class name to choose from; only fill it with the required height flex Size",
+    ".nw-tree-skeleton-line::before: animation: nw-shimmer 1.3s linear infinite": "Looping flash of file tree loading skeleton; turned off when reducing dynamic effects"
+  },
+  "packages/bundle/src/client/workflow-artwork.css": {
+    ".nw-archify .semantic-sigil>*: element: .nw-archify .semantic-sigil>*": "Static flow chart generated during construction SVG primitive(Archify), including only path/circle Wait, there won’t be primitives",
+    ".nw-archify [data-run-state=running]>rect:not(.c-mask): animation: nw-live 2s ease-in-out infinite": "Loop pulse of running nodes, appearing simultaneously with logo text; turned off when reducing dynamic effects",
+    ".nw-archify-badge text: font-size: 8px": "SVG Logo text, scaled with canvas, font size from workflow-artwork-view.tsx Logo geometric fixed"
+  }
+}

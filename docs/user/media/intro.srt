@@ -1,0 +1,111 @@
+1
+00:00:01,199 --> 00:00:05,310
+When writing a novel, the most difficult thing is often not the beginning.
+
+2
+00:00:05,389 --> 00:00:09,809
+But when I reached the 100th chapter, I still remembered the foreshadowing laid in the first chapter.
+
+3
+00:00:10,810 --> 00:00:14,489
+Settings are scattered everywhere,AI The more I write, the more biased I become,
+
+4
+00:00:14,570 --> 00:00:17,509
+After stopping for a few days, I can no longer pick up the call.
+
+5
+00:00:17,589 --> 00:00:21,099
+Writer It is these problems that we want to solve.
+
+6
+00:00:22,100 --> 00:00:26,739
+it is based on DeepSeek Harness A novel writing workbench.
+
+7
+00:00:26,820 --> 00:00:30,789
+The work is based on Markdown The file is saved on your computer,
+
+8
+00:00:30,870 --> 00:00:34,260
+Every time you confirm, you will be left Git record.
+
+9
+00:00:35,259 --> 00:00:41,460
+It starts from an idea and gradually converges into a work contract, world book and chapter outline.
+
+10
+00:00:41,539 --> 00:00:44,240
+Each chapter goes through the complete process:
+
+11
+00:00:44,320 --> 00:00:49,179
+Detailed outline, material preparation, drafting, eight-dimensional review, and draft revision,
+
+12
+00:00:49,259 --> 00:00:52,679
+It’s up to you to make the final decision before it’s finalized and filed.
+
+13
+00:00:53,679 --> 00:00:56,109
+Feel free to try and make mistakes in the draft area;
+
+14
+00:00:56,189 --> 00:00:59,750
+Settings and outlines are only updated via dedicated tools;
+
+15
+00:00:59,829 --> 00:01:02,140
+The finalized area is read-only and cannot be modified.
+
+16
+00:01:02,219 --> 00:01:05,640
+The decisions that affect the direction are always left to you.
+
+17
+00:01:06,640 --> 00:01:11,689
+The writing progress is deduced from the actual files in the book warehouse and does not rely on chat memory.
+
+18
+00:01:11,769 --> 00:01:16,100
+Come back in a month and say something“continue”, you can continue writing.
+
+19
+00:01:16,180 --> 00:01:20,870
+The story ledger and book memory help you maintain consistency in the novel.
+
+20
+00:01:21,870 --> 00:01:25,409
+In the manuscript editor, modifications are more intuitive.
+
+21
+00:01:25,489 --> 00:01:31,280
+Select text to polish, expand, streamline, continue or review.
+
+22
+00:01:31,359 --> 00:01:34,900
+It's up to you to decide whether to adopt every suggestion.
+
+23
+00:01:35,900 --> 00:01:40,590
+You can also gradually disassemble the reference novel and retrieve the finalized content.
+
+24
+00:01:40,670 --> 00:01:44,780
+Browse the character relationship map and export the final collection with one click.
+
+25
+00:01:44,859 --> 00:01:48,040
+If you are tired, there will be a whale girl to accompany you to code.
+
+26
+00:01:49,040 --> 00:01:54,280
+in DSH On the plug-in page in the sidebar, enter the installation ID to get started.
+
+27
+00:01:54,359 --> 00:01:58,450
+DSH Writer, an open source long-form writing workbench.
+
+28
+00:01:58,530 --> 00:02:01,390
+Let every chapter have traces to follow.

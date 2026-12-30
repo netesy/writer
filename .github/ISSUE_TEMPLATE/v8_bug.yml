@@ -1,0 +1,47 @@
+name: v8 DSH workbench Bug
+description: DSH Writer Installation, bookstore, writing process or interface issues.
+title: '[v8 Bug] '
+labels: [bug, 'version:v8']
+body:
+  - type: input
+    id: version
+    attributes:
+      label: workbench exact version
+      placeholder: 0.1.0-preview.3
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and installation method
+      value: |
+        OS:
+        Node:
+        DSH:
+        Installation package or source code commit:
+        Optional provider versions (if available):
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimum recurrence, expected behavior and actual behavior
+      description: Use composite footage; do not upload original books, full sessions, or configuration exports.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model service and model identification (relevant fields are not applicable)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Desensitized wrong clips or screenshots
+      description: Remove API key, start token, user path and private text.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Check before submitting
+      options:
+        - label: Duplicate issues have been searched and secret values and private work content removed.
+          required: true

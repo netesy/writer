@@ -1,0 +1,2202 @@
+{
+  "bookId": "acceptance-a",
+  "bookName": "Dream of Red Mansions",
+  "maxChapter": 33,
+  "records": [
+    {
+      "id": "baoyu",
+      "label": "Jia Baoyu",
+      "kind": "characters",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "At home",
+      "preview": "The son of Jia Zheng and Mrs. Wang. He was born with a jade in his mouth and grew up in Rongguo Mansion.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Baoyu.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "daiyu",
+      "label": "Lin Daiyu",
+      "kind": "characters",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "Ju Rongguofu",
+      "preview": "The daughter of Jia Min and Lin Ruhai, she went to Beijing to seek refuge with her grandmother after her mother died.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Lin Daiyu.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "daiyu",
+      "label": "Lin Daiyu",
+      "kind": "characters",
+      "chapter": 23,
+      "revealChapter": 23,
+      "status": "Ju Xiaoxiang Hall",
+      "preview": "Moved into the Xiaoxiang Pavilion of the Grand View Garden, and read "The Romance of the West Chamber" with Baoyu.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Lin Daiyu.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "baochai",
+      "label": "Xue Baochai",
+      "kind": "characters",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Entering Beijing with the family",
+      "preview": "Aunt Xue's daughter lives temporarily in Jia Mansion with her family.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Xue Baochai.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "jiamu",
+      "label": "Jia Mu",
+      "kind": "characters",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "At home",
+      "preview": "Elders of Rongguo Mansion, Baoyu's grandmother and Daiyu's grandmother.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Mu.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "jiazheng",
+      "label": "Jia Zheng",
+      "kind": "characters",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "At home",
+      "preview": "The father of Baoyu and Yuanchun, he has strict requirements on Baoyu's homework and behavior.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Zheng.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "wang",
+      "label": "Mrs. Wang",
+      "kind": "characters",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "At home",
+      "preview": "The wife of Jia Zheng, the mother of Baoyu and Yuanchun, and the sister of Aunt Xue.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Mrs. Wang.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "feng",
+      "label": "Wang Xifeng",
+      "kind": "characters",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "Head of business",
+      "preview": "Jia Lian's wife takes care of the housework of Rong Mansion.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Wang Xifeng.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "jialian",
+      "label": "Jia Lian",
+      "kind": "characters",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "At home",
+      "preview": "Jia She's son and Wang Xifeng's husband.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Lian.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "xuepan",
+      "label": "Xue Pan",
+      "kind": "characters",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Entering Beijing",
+      "preview": "Aunt Xue's son, Feng Yuan, was beaten to death for fighting for Yinglian.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Xue Pan.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "xueyi",
+      "label": "Aunt Xue",
+      "kind": "characters",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "guest house",
+      "preview": "Xue Pan, the mother of Baochai, and the sister of Mrs. Wang.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Aunt Xue.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "yuanchun",
+      "label": "Jia Yuanchun",
+      "kind": "characters",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "In the palace",
+      "preview": "The daughter of Jia Zheng and Mrs. Wang, and the sister of Baoyu.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Yuanchun.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "yuanchun",
+      "label": "Jia Yuanchun",
+      "kind": "characters",
+      "chapter": 16,
+      "revealChapter": 16,
+      "status": "Concubine",
+      "preview": "The Jin Dynasty made her a virtuous concubine, and the Jia Mansion built a garden for the provincial relatives.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Yuanchun.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "tanchun",
+      "label": "Jia Tanchun",
+      "kind": "characters",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "At home",
+      "preview": "The daughter of Jia Zheng and Aunt Zhao, and the sister of Baoyu.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Tanchun.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "xiangling",
+      "label": "Zhen Yinglian",
+      "kind": "characters",
+      "chapter": 1,
+      "revealChapter": 1,
+      "status": "missing",
+      "preview": "Zhen Shiyin's daughter was kidnapped during the Lantern Festival.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Xiangling.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "xiangling",
+      "label": "Xiangling",
+      "kind": "characters",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Entered Beijing with the Xue family",
+      "preview": "Menzi recognized the abducted Yinglian and now went to Beijing with the Xue family.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Xiangling.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "yucun",
+      "label": "Jiayu Village",
+      "kind": "characters",
+      "chapter": 1,
+      "revealChapter": 1,
+      "status": "seek fame",
+      "preview": "Funded by Zhen Shiyin, he went to Beijing to take the exam.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jiayu Village.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "yucun",
+      "label": "Jiayu Village",
+      "kind": "characters",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Yingtian magistrate",
+      "preview": "During the trial of Xue Pan's murder case, he was prompted by his disciples to bend the law for favoritism.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jiayu Village.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "keqing",
+      "label": "Qin Keqing",
+      "kind": "characters",
+      "chapter": 5,
+      "revealChapter": 5,
+      "status": "In Ningfu",
+      "preview": "Jia Rong's wife, the young daughter-in-law of Ningguo Mansion.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Qin Keqing.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "keqing",
+      "label": "Qin Keqing",
+      "kind": "characters",
+      "chapter": 13,
+      "revealChapter": 13,
+      "status": "Died",
+      "preview": "Qin Keqing died of illness, and the Ning Mansion was planning a funeral.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Qin Keqing.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "jiarong",
+      "label": "Jia Rong",
+      "kind": "characters",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "In Ningfu",
+      "preview": "The son of Jia Zhen and the husband of Qin Keqing.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Rong.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "jiazhen",
+      "label": "Jia Zhen",
+      "kind": "characters",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "Zhangning Mansion",
+      "preview": "The father of Jia Rong, the head of the Ningguo Mansion.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Jia Zhen.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "xiren",
+      "label": "Attack people",
+      "kind": "characters",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "Serve Baoyu",
+      "preview": "The maid next to Baoyu.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/characters/Attack people.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "rong",
+      "label": "Rongguofu",
+      "kind": "organization",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "Survive",
+      "preview": "Jia's Rongguo branch is home to Jia's mother, Jia Zheng and others.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/organization/Rongguofu.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "ning",
+      "label": "Ningguo Mansion",
+      "kind": "organization",
+      "chapter": 2,
+      "revealChapter": 2,
+      "status": "Survive",
+      "preview": "Jia's Ningguo branch is headed by Jia Zhen.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/organization/Ningguo Mansion.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "xue",
+      "label": "Xue family",
+      "kind": "organization",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Entering Beijing",
+      "preview": "The family of Aunt Xue, Xue Pan and Baochai.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/organization/Xue family.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "garden",
+      "label": "Grand View Garden",
+      "kind": "location",
+      "chapter": 17,
+      "revealChapter": 17,
+      "status": "built",
+      "preview": "A garden built for Yuanchun's relatives.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/location/Grand View Garden.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "garden",
+      "label": "Grand View Garden",
+      "kind": "location",
+      "chapter": 23,
+      "revealChapter": 23,
+      "status": "Check in",
+      "preview": "Baoyu and her sisters moved into the garden.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/location/Grand View Garden.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "xiaoxiang",
+      "label": "Xiaoxiang Pavilion",
+      "kind": "location",
+      "chapter": 23,
+      "revealChapter": 23,
+      "status": "Daiyu's residence",
+      "preview": "Located in the Grand View Garden, Daiyu moved here.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/location/Xiaoxiang Pavilion.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "yihong",
+      "label": "Yihongyuan",
+      "kind": "location",
+      "chapter": 23,
+      "revealChapter": 23,
+      "status": "Baoyu residence",
+      "preview": "Located in the Grand View Garden, Baoyu moved here.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/location/Yihongyuan.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "hengwu",
+      "label": "Hengwuyuan",
+      "kind": "location",
+      "chapter": 23,
+      "revealChapter": 23,
+      "status": "Baochai's residence",
+      "preview": "Located in Grand View Garden, Baochai moved here.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/location/Hengwuyuan.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "arrival",
+      "label": "Daiyu enters the house",
+      "kind": "event",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "has occurred",
+      "preview": "Daiyu entered Rongguo Mansion, met Jia Mu and others, and met Baoyu for the first time.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Daiyu enters the house.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "case",
+      "label": "Gourd case",
+      "kind": "event",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Case closed",
+      "preview": "Jia Yucun tried Xue Pan's murder case and used the official amulet to identify powerful families.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Gourd case.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "funeral",
+      "label": "Keqing's funeral",
+      "kind": "event",
+      "chapter": 13,
+      "revealChapter": 13,
+      "status": "organize",
+      "preview": "Qin Keqing died of illness, and Jia Zhen asked Wang Xifeng to assist in managing Ningguo Mansion.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Keqing's funeral.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "funeral",
+      "label": "Keqing's funeral",
+      "kind": "event",
+      "chapter": 16,
+      "revealChapter": 16,
+      "status": "ended",
+      "preview": "When the funeral ends, the associate relationship is no longer displayed as a current valid relationship.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Keqing's funeral.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "visit",
+      "label": "Concubine Yuan's wedding",
+      "kind": "event",
+      "chapter": 18,
+      "revealChapter": 18,
+      "status": "has occurred",
+      "preview": "In the spring of Yuan Dynasty, I returned home to visit relatives, visited the Grand View Garden, and met my family.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Concubine Yuan's wedding.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "reading",
+      "label": "Read the West Wing together",
+      "kind": "event",
+      "chapter": 23,
+      "revealChapter": 23,
+      "status": "has occurred",
+      "preview": "Baoyu and Daiyu read "The Romance of the West Chamber" together in the garden.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Read the West Wing together.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "burial",
+      "label": "Daiyu funeral flowers",
+      "kind": "event",
+      "chapter": 27,
+      "revealChapter": 27,
+      "status": "has occurred",
+      "preview": "Daiyu recited poems while burying flowers, and Baoyu heard the poems burying flowers.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Daiyu funeral flowers.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "beating",
+      "label": "Baoyu was beaten",
+      "kind": "event",
+      "chapter": 33,
+      "revealChapter": 33,
+      "status": "has occurred",
+      "preview": "Jia Zheng scolded Baoyu, but Mrs. Wang and Jia Mu came to dissuade him.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Baoyu was beaten.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "jade",
+      "label": "Psychic gem",
+      "kind": "clues",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "Buried",
+      "preview": "The jade that Baoyu wears with him is engraved with words.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/Psychic gem.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "jade",
+      "label": "Psychic gem",
+      "kind": "clues",
+      "chapter": 8,
+      "revealChapter": 8,
+      "status": "Shown",
+      "preview": "Baochai looked at the words on the jade and found that the words on the gold lock corresponded to them.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/Psychic gem.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "lock",
+      "label": "golden lock",
+      "kind": "clues",
+      "chapter": 8,
+      "revealChapter": 8,
+      "status": "Buried",
+      "preview": "Baochai wears a gold lock, and Ying'er mentions that the gold lock matches Baoyu's writing.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/golden lock.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "lock",
+      "label": "golden lock",
+      "kind": "clues",
+      "chapter": 28,
+      "revealChapter": 28,
+      "status": "Shown",
+      "preview": "After the Dragon Boat Festival gifts were given, the theory of gold and jade once again became a concern among the characters.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/golden lock.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "missing",
+      "label": "Yinglian's whereabouts",
+      "kind": "clues",
+      "chapter": 1,
+      "revealChapter": 1,
+      "status": "Buried",
+      "preview": "Yinglian's whereabouts after being abducted are unknown and will be explained later.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/Yinglian's whereabouts.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "missing",
+      "label": "Yinglian's whereabouts",
+      "kind": "clues",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Received",
+      "preview": "Menzi explained Yinglian's identity and experience, and her whereabouts had been revealed.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/Yinglian's whereabouts.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "finance",
+      "label": "financial risks",
+      "kind": "clues",
+      "chapter": 2,
+      "status": "To be disclosed",
+      "preview": "Author's note: The hidden dangers in Jia's income and expenditure will gradually be revealed, and the disclosure chapter has not yet been marked.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/financial risks.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "oldaccount",
+      "label": "old account books",
+      "kind": "clues",
+      "status": "To be verified",
+      "preview": "A volume of old accounts retained in the author's materials, which chapter has not yet been determined.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/clues/old account books.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "poetry",
+      "label": "Haitang Poetry Society",
+      "kind": "organization",
+      "chapter": 33,
+      "status": "To be established",
+      "preview": "Later, it was planned to let Tanchun initiate an association and organize Baoyu, Daiyu and others to write poems.",
+      "plan": true,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "society",
+      "label": "Association to compose poetry",
+      "kind": "event",
+      "chapter": 33,
+      "status": "plan",
+      "preview": "Arrangement of subsequent chapters: Initiated by Tanchun and formed a society in Qiu Shuangzhai.",
+      "plan": true,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 9
+    }
+  ],
+  "edges": [
+    {
+      "id": "father",
+      "from": "jiazheng",
+      "to": "baoyu",
+      "label": "father and son",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Jia Zheng and Baoyu were father and son, and Jia Zheng was strict in his upbringing.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "father",
+      "from": "jiazheng",
+      "to": "baoyu",
+      "label": "father and son",
+      "kind": "relationship",
+      "chapter": 33,
+      "revealChapter": 33,
+      "plan": false,
+      "relation": true,
+      "status": "nervous",
+      "preview": "Chapter 33 Record: After the beating, the relationship between father and son was in a tense state.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "mother",
+      "from": "wang",
+      "to": "baoyu",
+      "label": "mother and son",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "mother and son",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 15
+    },
+    {
+      "id": "grandson",
+      "from": "jiamu",
+      "to": "baoyu",
+      "label": "grandparents",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "grandparents",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 22
+    },
+    {
+      "id": "granddaughter",
+      "from": "jiamu",
+      "to": "daiyu",
+      "label": "grandparents",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "grandparents",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 29
+    },
+    {
+      "id": "cousins",
+      "from": "baoyu",
+      "to": "daiyu",
+      "label": "cousin",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "cousin",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 36
+    },
+    {
+      "id": "couple",
+      "from": "feng",
+      "to": "jialian",
+      "label": "couple",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "couple",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 43
+    },
+    {
+      "id": "parents",
+      "from": "jiazheng",
+      "to": "wang",
+      "label": "couple",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "couple",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 50
+    },
+    {
+      "id": "sister",
+      "from": "yuanchun",
+      "to": "baoyu",
+      "label": "Siblings",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Siblings",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 57
+    },
+    {
+      "id": "younger",
+      "from": "baoyu",
+      "to": "tanchun",
+      "label": "brother and sister",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "brother and sister",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 64
+    },
+    {
+      "id": "servant",
+      "from": "xiren",
+      "to": "baoyu",
+      "label": "serve",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "serve",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 71
+    },
+    {
+      "id": "aunt",
+      "from": "wang",
+      "to": "xueyi",
+      "label": "sisters",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "sisters",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 78
+    },
+    {
+      "id": "xuechild",
+      "from": "xueyi",
+      "to": "baochai",
+      "label": "mother and daughter",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "mother and daughter",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 85
+    },
+    {
+      "id": "xuebrother",
+      "from": "xuepan",
+      "to": "baochai",
+      "label": "brother and sister",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "brother and sister",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 92
+    },
+    {
+      "id": "maternal",
+      "from": "baoyu",
+      "to": "baochai",
+      "label": "cousin",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "cousin",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 99
+    },
+    {
+      "id": "keqingmarriage",
+      "from": "jiarong",
+      "to": "keqing",
+      "label": "couple",
+      "kind": "relationship",
+      "chapter": 5,
+      "revealChapter": 5,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "couple",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 106
+    },
+    {
+      "id": "rong-jiamu",
+      "from": "jiamu",
+      "to": "rong",
+      "label": "Belongs to Rongfu",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Rongfu",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 113
+    },
+    {
+      "id": "rong-jiazheng",
+      "from": "jiazheng",
+      "to": "rong",
+      "label": "Belongs to Rongfu",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Rongfu",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 120
+    },
+    {
+      "id": "rong-wang",
+      "from": "wang",
+      "to": "rong",
+      "label": "Belongs to Rongfu",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Rongfu",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 127
+    },
+    {
+      "id": "rong-feng",
+      "from": "feng",
+      "to": "rong",
+      "label": "Belongs to Rongfu",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Rongfu",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 134
+    },
+    {
+      "id": "rong-jialian",
+      "from": "jialian",
+      "to": "rong",
+      "label": "Belongs to Rongfu",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Rongfu",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 141
+    },
+    {
+      "id": "rong-baoyu",
+      "from": "baoyu",
+      "to": "rong",
+      "label": "Belongs to Rongfu",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Rongfu",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 148
+    },
+    {
+      "id": "rong-tanchun",
+      "from": "tanchun",
+      "to": "rong",
+      "label": "Belongs to Rongfu",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Rongfu",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 155
+    },
+    {
+      "id": "ning-jiarong",
+      "from": "jiarong",
+      "to": "ning",
+      "label": "Belongs to Ning Mansion",
+      "kind": "relationship",
+      "chapter": 5,
+      "revealChapter": 5,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Ning Mansion",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 162
+    },
+    {
+      "id": "ning-jiazhen",
+      "from": "jiazhen",
+      "to": "ning",
+      "label": "Belongs to Ning Mansion",
+      "kind": "relationship",
+      "chapter": 5,
+      "revealChapter": 5,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Ning Mansion",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 169
+    },
+    {
+      "id": "ning-keqing",
+      "from": "keqing",
+      "to": "ning",
+      "label": "Belongs to Ning Mansion",
+      "kind": "relationship",
+      "chapter": 5,
+      "revealChapter": 5,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Ning Mansion",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 176
+    },
+    {
+      "id": "xue-xuepan",
+      "from": "xuepan",
+      "to": "xue",
+      "label": "Belongs to Xue family",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Xue family",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 183
+    },
+    {
+      "id": "xue-xueyi",
+      "from": "xueyi",
+      "to": "xue",
+      "label": "Belongs to Xue family",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Xue family",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 190
+    },
+    {
+      "id": "xue-baochai",
+      "from": "baochai",
+      "to": "xue",
+      "label": "Belongs to Xue family",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Xue family",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 197
+    },
+    {
+      "id": "xue-xiangling",
+      "from": "xiangling",
+      "to": "xue",
+      "label": "Belongs to Xue family",
+      "kind": "relationship",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to Xue family",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 204
+    },
+    {
+      "id": "manage",
+      "from": "feng",
+      "to": "ning",
+      "label": "Associate",
+      "kind": "relationship",
+      "chapter": 13,
+      "revealChapter": 13,
+      "plan": false,
+      "relation": true,
+      "status": "Temporary Associate",
+      "preview": "He was asked by Jia Zhen to assist in the funeral of Ning Mansion. This temporary relationship is no longer valid starting from Chapter 16.",
+      "endChapter": 16,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 211
+    },
+    {
+      "id": "guest",
+      "from": "daiyu",
+      "to": "rong",
+      "label": "guest house",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "After entering the mansion, he lived with Jia Mu; starting from Chapter 23, it was recorded that he lived in Xiaoxiang Pavilion.",
+      "endChapter": 23,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 219
+    },
+    {
+      "id": "reside-daiyu",
+      "from": "daiyu",
+      "to": "xiaoxiang",
+      "label": "live",
+      "kind": "relationship",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "live",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 227
+    },
+    {
+      "id": "reside-baoyu",
+      "from": "baoyu",
+      "to": "yihong",
+      "label": "live",
+      "kind": "relationship",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "live",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 234
+    },
+    {
+      "id": "reside-baochai",
+      "from": "baochai",
+      "to": "hengwu",
+      "label": "live",
+      "kind": "relationship",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "live",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 241
+    },
+    {
+      "id": "garden-xiaoxiang",
+      "from": "xiaoxiang",
+      "to": "garden",
+      "label": "located in",
+      "kind": "relationship",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "located in",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 248
+    },
+    {
+      "id": "garden-yihong",
+      "from": "yihong",
+      "to": "garden",
+      "label": "located in",
+      "kind": "relationship",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "located in",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 255
+    },
+    {
+      "id": "garden-hengwu",
+      "from": "hengwu",
+      "to": "garden",
+      "label": "located in",
+      "kind": "relationship",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "located in",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 262
+    },
+    {
+      "id": "garden-rong",
+      "from": "garden",
+      "to": "rong",
+      "label": "Belongs to garden",
+      "kind": "relationship",
+      "chapter": 17,
+      "revealChapter": 17,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Belongs to garden",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 269
+    },
+    {
+      "id": "ref-arrival-daiyu",
+      "from": "arrival",
+      "to": "daiyu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "ref-arrival-baoyu",
+      "from": "arrival",
+      "to": "baoyu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "ref-arrival-jiamu",
+      "from": "arrival",
+      "to": "jiamu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 15
+    },
+    {
+      "id": "ref-arrival-rong",
+      "from": "arrival",
+      "to": "rong",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 22
+    },
+    {
+      "id": "ref-case-yucun",
+      "from": "case",
+      "to": "yucun",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 29
+    },
+    {
+      "id": "ref-case-xuepan",
+      "from": "case",
+      "to": "xuepan",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 36
+    },
+    {
+      "id": "ref-case-xiangling",
+      "from": "case",
+      "to": "xiangling",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 43
+    },
+    {
+      "id": "ref-funeral-keqing",
+      "from": "funeral",
+      "to": "keqing",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 13,
+      "revealChapter": 13,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 50
+    },
+    {
+      "id": "ref-funeral-feng",
+      "from": "funeral",
+      "to": "feng",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 13,
+      "revealChapter": 13,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 57
+    },
+    {
+      "id": "ref-funeral-ning",
+      "from": "funeral",
+      "to": "ning",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 13,
+      "revealChapter": 13,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 64
+    },
+    {
+      "id": "ref-visit-yuanchun",
+      "from": "visit",
+      "to": "yuanchun",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 18,
+      "revealChapter": 18,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 71
+    },
+    {
+      "id": "ref-visit-garden",
+      "from": "visit",
+      "to": "garden",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 18,
+      "revealChapter": 18,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 78
+    },
+    {
+      "id": "ref-visit-rong",
+      "from": "visit",
+      "to": "rong",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 18,
+      "revealChapter": 18,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 85
+    },
+    {
+      "id": "ref-reading-baoyu",
+      "from": "reading",
+      "to": "baoyu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 92
+    },
+    {
+      "id": "ref-reading-daiyu",
+      "from": "reading",
+      "to": "daiyu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 99
+    },
+    {
+      "id": "ref-reading-garden",
+      "from": "reading",
+      "to": "garden",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 23,
+      "revealChapter": 23,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 106
+    },
+    {
+      "id": "ref-burial-daiyu",
+      "from": "burial",
+      "to": "daiyu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 27,
+      "revealChapter": 27,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 113
+    },
+    {
+      "id": "ref-burial-baoyu",
+      "from": "burial",
+      "to": "baoyu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 27,
+      "revealChapter": 27,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 120
+    },
+    {
+      "id": "ref-burial-garden",
+      "from": "burial",
+      "to": "garden",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 27,
+      "revealChapter": 27,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 127
+    },
+    {
+      "id": "ref-beating-baoyu",
+      "from": "beating",
+      "to": "baoyu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 33,
+      "revealChapter": 33,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 134
+    },
+    {
+      "id": "ref-beating-jiazheng",
+      "from": "beating",
+      "to": "jiazheng",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 33,
+      "revealChapter": 33,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 141
+    },
+    {
+      "id": "ref-beating-wang",
+      "from": "beating",
+      "to": "wang",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 33,
+      "revealChapter": 33,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 148
+    },
+    {
+      "id": "ref-beating-jiamu",
+      "from": "beating",
+      "to": "jiamu",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 33,
+      "revealChapter": 33,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 155
+    },
+    {
+      "id": "carry-jade",
+      "from": "baoyu",
+      "to": "jade",
+      "label": "wear",
+      "kind": "relationship",
+      "chapter": 3,
+      "revealChapter": 3,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "wear",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 276
+    },
+    {
+      "id": "carry-lock",
+      "from": "baochai",
+      "to": "lock",
+      "label": "wear",
+      "kind": "relationship",
+      "chapter": 8,
+      "revealChapter": 8,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "wear",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 283
+    },
+    {
+      "id": "match-token",
+      "from": "jade",
+      "to": "lock",
+      "label": "Text to match",
+      "kind": "relationship",
+      "chapter": 8,
+      "revealChapter": 8,
+      "plan": false,
+      "relation": true,
+      "status": "valid",
+      "preview": "Text to match",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/Relational ledger.md"
+      },
+      "line": 290
+    },
+    {
+      "id": "ref-missing-xiangling",
+      "from": "missing",
+      "to": "xiangling",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 1,
+      "revealChapter": 1,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 162
+    },
+    {
+      "id": "ref-missing-case",
+      "from": "missing",
+      "to": "case",
+      "label": "recycling provenance",
+      "kind": "Quote",
+      "chapter": 4,
+      "revealChapter": 4,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 169
+    },
+    {
+      "id": "ref-finance-rong",
+      "from": "finance",
+      "to": "rong",
+      "label": "Quote",
+      "kind": "Quote",
+      "chapter": 2,
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 176
+    },
+    {
+      "id": "ref-oldaccount-finance",
+      "from": "oldaccount",
+      "to": "finance",
+      "label": "Quote",
+      "kind": "Quote",
+      "plan": false,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "ledger/events and clues.md"
+      },
+      "line": 183
+    },
+    {
+      "id": "ref-society-poetry",
+      "from": "society",
+      "to": "poetry",
+      "label": "Proposed association",
+      "kind": "Quote",
+      "chapter": 33,
+      "plan": true,
+      "relation": false,
+      "status": "Recorded",
+      "preview": "The record explicitly references the associated entry, and the arrow only indicates the direction of the reference.",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 17
+    },
+    {
+      "id": "plan-poetry-tanchun",
+      "from": "tanchun",
+      "to": "poetry",
+      "label": "Planning to join the club",
+      "kind": "relationship",
+      "chapter": 33,
+      "plan": true,
+      "relation": true,
+      "status": "plan",
+      "preview": "Planning to join the club",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 24
+    },
+    {
+      "id": "plan-poetry-baoyu",
+      "from": "baoyu",
+      "to": "poetry",
+      "label": "Planning to join the club",
+      "kind": "relationship",
+      "chapter": 33,
+      "plan": true,
+      "relation": true,
+      "status": "plan",
+      "preview": "Planning to join the club",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 31
+    },
+    {
+      "id": "plan-poetry-daiyu",
+      "from": "daiyu",
+      "to": "poetry",
+      "label": "Planning to join the club",
+      "kind": "relationship",
+      "chapter": 33,
+      "plan": true,
+      "relation": true,
+      "status": "plan",
+      "preview": "Planning to join the club",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 38
+    },
+    {
+      "id": "plan-poetry-baochai",
+      "from": "baochai",
+      "to": "poetry",
+      "label": "Planning to join the club",
+      "kind": "relationship",
+      "chapter": 33,
+      "plan": true,
+      "relation": true,
+      "status": "plan",
+      "preview": "Planning to join the club",
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 45
+    }
+  ],
+  "events": [
+    {
+      "id": "arrival",
+      "label": "Daiyu enters the house",
+      "kind": "event",
+      "chapter": 3,
+      "revealChapter": 3,
+      "status": "has occurred",
+      "preview": "Daiyu entered Rongguo Mansion, met Jia Mu and others, and met Baoyu for the first time.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Daiyu enters the house.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "case",
+      "label": "Gourd case",
+      "kind": "event",
+      "chapter": 4,
+      "revealChapter": 4,
+      "status": "Case closed",
+      "preview": "Jia Yucun tried Xue Pan's murder case and used the official amulet to identify powerful families.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Gourd case.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "funeral",
+      "label": "Keqing's funeral",
+      "kind": "event",
+      "chapter": 13,
+      "revealChapter": 13,
+      "status": "organize",
+      "preview": "Qin Keqing died of illness, and Jia Zhen asked Wang Xifeng to assist in managing Ningguo Mansion.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Keqing's funeral.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "funeral",
+      "label": "Keqing's funeral",
+      "kind": "event",
+      "chapter": 16,
+      "revealChapter": 16,
+      "status": "ended",
+      "preview": "When the funeral ends, the associate relationship is no longer displayed as a current valid relationship.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Keqing's funeral.md"
+      },
+      "line": 8
+    },
+    {
+      "id": "visit",
+      "label": "Concubine Yuan's wedding",
+      "kind": "event",
+      "chapter": 18,
+      "revealChapter": 18,
+      "status": "has occurred",
+      "preview": "In the spring of Yuan Dynasty, I returned home to visit relatives, visited the Grand View Garden, and met my family.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Concubine Yuan's wedding.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "reading",
+      "label": "Read the West Wing together",
+      "kind": "event",
+      "chapter": 23,
+      "revealChapter": 23,
+      "status": "has occurred",
+      "preview": "Baoyu and Daiyu read "The Romance of the West Chamber" together in the garden.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Read the West Wing together.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "burial",
+      "label": "Daiyu funeral flowers",
+      "kind": "event",
+      "chapter": 27,
+      "revealChapter": 27,
+      "status": "has occurred",
+      "preview": "Daiyu recited poems while burying flowers, and Baoyu heard the poems burying flowers.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Daiyu funeral flowers.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "beating",
+      "label": "Baoyu was beaten",
+      "kind": "event",
+      "chapter": 33,
+      "revealChapter": 33,
+      "status": "has occurred",
+      "preview": "Jia Zheng scolded Baoyu, but Mrs. Wang and Jia Mu came to dissuade him.",
+      "plan": false,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "world book/event/Baoyu was beaten.md"
+      },
+      "line": 1
+    },
+    {
+      "id": "society",
+      "label": "Association to compose poetry",
+      "kind": "event",
+      "chapter": 33,
+      "status": "plan",
+      "preview": "Arrangement of subsequent chapters: Initiated by Tanchun and formed a society in Qiu Shuangzhai.",
+      "plan": true,
+      "source": {
+        "space": "book:acceptance-a",
+        "path": "outline/Follow-up arrangements.md"
+      },
+      "line": 9
+    }
+  ],
+  "warnings": []
+}

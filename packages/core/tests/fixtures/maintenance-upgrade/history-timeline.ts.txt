@@ -1,0 +1,20 @@
+const TIMELINE_FIELDS = ['event', 'time point', 'Chapter number', 'Source', 'record of decision'] as const
+
+function timelineBlock(section: Section, chapter: ChapterKey, source: string, decision: string): string {
+  const lead = leadingFields(section.body.split('\n'), TIMELINE_FIELDS)
+  const content = withoutLeadingFields(section.body, lead.filter(item => ['Chapter number', 'Source', 'record of decision'].includes(item.field)))
+  return [
+    `## ${section.title}`,
+    `Chapter Number: Chapter${String(chapter.Chapter).padStart(4, '0')}Chapter`,
+    `Source:${source}`,
+    `Judgment record:${decision}`,
+    '### Text',
+    content,
+    '',
+  ].join('\n')
+}
+
+function withoutLeadingFields(body: string, fields: readonly LeadingField[]): string {
+  const moved = new Set(fields.map(item => item.index))
+  return body.split('\n').filter((_, index) => !moved.has(index)).join('\n').trim()
+}

@@ -1,0 +1,55 @@
+{
+  "name": "@maximus/dsh-writer-full",
+  "version": "0.0.1",
+  "description": "Full version of web writing workbench (including optional embed provider)",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "webnovel",
+    "writing",
+    "english-novel",
+    "ai-writing",
+    "full-package"
+  ],
+  "homepage": "https://netesy.github.io/writer/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/netesy/writer.git",
+    "directory": "packages/meta"
+  },
+  "bugs": {
+    "url": "https://github.com/netesy/writer/issues"
+  },
+  "license": "GPL-3.0-only",
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/writing.patch.yml"
+      ]
+    }
+  },
+  "files": [
+    "cordis.patch.yml",
+    "README.md",
+    "RELEASE_NOTES.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/dsh-preset.txt",
+    "presets/*.yml"
+  ],
+  "author": "netesy",
+  "dependencies": {
+    "@maximus/dsh-writer": "workspace:*",
+    "@maximus/dsh-writer-retrieval": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1 <0.5.0-0",
+    "node": "^24.22.3 || >=26.13.1"
+  }
+}

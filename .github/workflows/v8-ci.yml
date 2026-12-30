@@ -1,0 +1,143 @@
+name: v8 CI
+on:
+  pull_request:
+    branches: [v8]
+  push:
+    branches: [v8]
+permissions:
+  contents: read
+concurrency:
+  group: v8-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  policy:
+    name: v8-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Disable background Git maintenance on the ephemeral runner
+        run: |
+          git config --global maintenance.auto false
+          git config --global gc.auto 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.27.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.22.3'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:public
+      - run: pnpm check:version
+      - run: pnpm audit --audit-level=high
+      - run: pnpm lint
+      - run: pnpm test:release
+      - run: pnpm docs:style --all --check
+  quality:
+    name: v8-quality-24.22.3-${{ matrix.shard }}
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      WEBNOVEL_LOADER_REPORT: ${{ github.workspace }}/.tmp/ci/loader.json
+    steps:
+      - name: Disable background Git maintenance on the ephemeral runner
+        run: |
+          git config --global maintenance.auto false
+          git config --global gc.auto 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.27.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.22.3'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run every test once across four shards
+        run: pnpm test --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --reporter=./scripts/release/ci-reporter.mjs --outputFile=.tmp/ci/results.json
+      - name: Preserve timings and worker failure diagnostics
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ci-24.22.3-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: .tmp/ci/
+          include-hidden-files: true
+          retention-days: 14
+  build:
+    name: v8-build-24.22.3
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Disable background Git maintenance on the ephemeral runner
+        run: |
+          git config --global maintenance.auto false
+          git config --global gc.auto 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.27.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.22.3'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @netesy/writer typecheck
+      - run: pnpm --filter @netesy/writer dump-config-check
+      - run: pnpm --filter @netesy/writer pack-check
+      - name: Generated notices are current
+        run: |
+          node --input-type=module -e "import { restoreNoticeLineEndings } from './scripts/release/release-source.mjs'; restoreNoticeLineEndings(process.cwd())"
+          git diff --exit-code
+  portability:
+    name: v8-linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Disable background Git maintenance on the ephemeral runner
+        run: |
+          git config --global maintenance.auto false
+          git config --global gc.auto 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.27.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.22.3'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+  required:
+    name: v8-required
+    runs-on: ubuntu-latest
+    needs: [policy, quality, build, portability]
+    if: always()
+    steps:
+      - name: Disable background Git maintenance on the ephemeral runner
+        run: |
+          git config --global maintenance.auto false
+          git config --global gc.auto 0
+      - name: All Windows and Linux checks passed
+        env:
+          RESULT: ${{ needs.quality.result }}
+          POLICY: ${{ needs.policy.result }}
+          BUILD: ${{ needs.build.result }}
+          LINUX: ${{ needs.portability.result }}
+        run: test "$RESULT" = success && test "$POLICY" = success && test "$LINUX" = success && test "$BUILD" = success

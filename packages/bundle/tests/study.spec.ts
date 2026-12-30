@@ -1,0 +1,623 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import * as fs from 'node:fs'
+import * as path from 'node:path'
+import * as os from 'node:os'
+import { documentHash, serializeDocument } from '@webnovel/core'
+import { removeSync } from '../../core/src/repo/remove'
+import { StudyService } from '../src/study/service'
+import { createStudyHandler, savedMessage, STUDY_API_PATH, type StudyWebRuntime } from '../src/study/web'
+import { EditorRequestHub } from '../src/study/editor-requests'
+import { createNovelTools } from '../src/novel-tools'
+import { EDITOR_REQUEST_SOURCE } from '../src/message-sources'
+import type { StudySave } from '../src/study/types'
+import { BookIndexManager } from '../src/indexing/manager'
+
+let root: string
+function put(relative: string, text: string) { const target = path.join(root, relative); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, text); return target }
+beforeEach(() => {
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'webnovel-study-'))
+  for (const [name, id] of [['Fog Harbor', 'fog'], ['long night', 'night']]) {
+    put(`${name}/work contract/contract.md`, serializeDocument({ Bookid: id }, name!))
+    put(`${name}/outline/volume01/Detailed outline.md`, serializeDocument({ Version: 1 }, 'real details'))
+  }
+  put('Fog Harbor/Draft area/draft/volume01-Beginning/manuscript1.md', serializeDocument({ Identity: { Volume: 1, Chapter: 1, ChapterName: 'Beginning' }, Version: 1, Role: 'ManuscriptToBeReviewed' }, 'Text of manuscript to be reviewed'))
+  put('Fog Harbor/.private.md', 'Not exposed')
+  put('study room/knowledge base/Notes.md', '# Information\n\nOriginal text.\n')
+})
+afterEach(async () => {
+  removeSync(root)
+})
+
+describe('Real study directory service', () => {
+  it('The number of chapter completions uses the finalized facts and does not rely on the display wording of the suggestion link.', () => {
+    const service = new StudyService(root)
+    expect(service.chapters('book:fog').chapters[0]?.finalized).toBe(false)
+    put('Fog Harbor/Finalize/volume01/0001-Beginning.md', serializeDocument({ Role: 'Finalized', Version: 1 }, 'Text that has been archived'))
+    expect(service.chapters('book:fog').chapters.find(item => item.chapter === 1)).toMatchObject({ finalized: true, status: 'Complete' })
+  })
+  it('Table of contents, audit records and chapter documents are uniformly marked as archived, and detailed correction candidates do not pretend to be archived evidence.', () => {
+    const service = new StudyService(root), space = 'book:fog', directory = 'Draft area/draft/volume01-Beginning'
+    put('Fog Harbor/Finalize/volume01/0001-Beginning.md', serializeDocument({ Status: 'Finalized' }, 'Final text'))
+    put('Fog Harbor/Draft area/Chapter details/volume01-Beginning.md', serializeDocument({ Status: 'Candidate' }, 'Details of keeping records'))
+    put('Fog Harbor/Draft area/review/volume01-Beginning.json', '{}')
+    expect(service.read({ space, path: 'Draft area/Chapter details/volume01-Beginning.md' }).badge).toBe('Candidate')
+    for (const [parent, name] of [['Draft area/draft', 'volume01-Beginning'], ['Draft area/review', 'volume01-Beginning.json'], [directory, 'manuscript1.md']] as const) {
+      expect(service.tree({ space, path: parent }).find(item => item.name === name)?.badge).toBe('Filed')
+    }
+    const ref = { space, path: `${directory}/manuscript1.md` }, doc = service.read(ref)
+    expect(doc).toMatchObject({ badge: 'Filed', readOnly: expect.stringMatching(/Leave a file/), body: expect.stringContaining('Text of manuscript to be reviewed') })
+    expect(() => service.save(ref, doc.hash, 'NewText', {})).toThrow(/Leave a file/)
+  })
+  it('Multiple books are separated from shared materials, and only direct children are returned layer by layer.', () => {
+    const service = new StudyService(root)
+    expect(service.shelf().books.map(book => book.id).sort()).toEqual(['book:fog', 'book:night'])
+    expect(service.shelf().shared).toBe(true)
+    const top = service.tree({ space: 'book:fog', path: '' })
+    expect(top.map(entry => entry.name)).toEqual(['work contract', 'Outline_2', 'DraftArea'])
+    expect(top.some(entry => entry.ref.path.includes('Detailed outline.md'))).toBe(false)
+    expect(service.tree({ space: 'book:fog', path: 'Draft area/draft/volume01-Beginning' })[0]).toMatchObject({ badge: 'ManuscriptToBeReviewed', draft: true })
+  })
+  it('The search with the same name has an independent book scope, and the book title can also be searched', () => {
+    const service = new StudyService(root)
+    expect(service.search('DetailedOutline').entries.map(entry => entry.ref.space).sort()).toEqual(['book:fog', 'book:night'])
+    expect(service.search('Fog Harbor').entries.every(entry => entry.ref.space === 'book:fog')).toBe(true)
+    expect(service.search('Notes').entries[0]?.ref.space).toBe('shared')
+  })
+  it('Path traversal, hidden files, shared directory alias rejection', () => {
+    const service = new StudyService(root)
+    expect(() => service.read({ space: 'book:fog', path: '../long night/work contract/contract.md' })).toThrow()
+    expect(() => service.read({ space: 'book:fog', path: '.private.md' })).toThrow()
+    fs.symlinkSync(path.join(root, 'long night'), path.join(root, 'Fog Harbor', 'alias'), process.platform === 'win32' ? 'junction' : 'dir')
+    expect(service.tree({ space: 'book:fog', path: '' }).find(entry => entry.name === 'alias')?.error).toMatch(/link|Alias/)
+    fs.unlinkSync(path.join(root, 'Fog Harbor', 'alias'))
+  })
+  it('Duplicate bookidexplicitReport an error,NoChooseNo.oneBen', () => {
+    put('long night/work contract/contract.md', serializeDocument({ Bookid: 'fog' }, 'Sameid'))
+    const service = new StudyService(root)
+    expect(service.shelf().books.every(book => !!book.error)).toBe(true)
+    expect(() => service.read({ space: 'book:fog', path: 'work contract/contract.md' })).toThrow(/Not unique/)
+  })
+  it('Parse failure is read-only and the text will not be truncated or rewritten.', () => {
+    put('study room/knowledge base/damaged.md', '---\nnot closed\nOriginal text')
+    const doc = new StudyService(root).read({ space: 'shared', path: 'knowledge base/damaged.md' })
+    expect(doc.readOnly).toMatch(/Abnormal format/)
+    expect(doc.body).toContain('not closed')
+  })
+  it('Dialog absolute path and bookidpathallparse toCorrectFile,Otherspathhand backhost', () => {
+    const service = new StudyService(root)
+    expect(service.resolve(path.join(root, 'Fog Harbor', 'Outline_2', 'volume01', 'Detailed outline.md'))?.ref.space).toBe('book:fog')
+    expect(service.resolve('fog:outline/volume01/Detailed outline.md')?.ref.space).toBe('book:fog')
+    expect(service.resolve(path.join(os.tmpdir(), 'outside.txt'))).toBeNull()
+  })
+  it('After saving the shared data, you can still read back the original differences, and other sessions cannot reuse the records.', () => {
+    const service = new StudyService(root)
+    const ref = { space: 'shared', path: 'knowledge base/Notes.md' }
+    const doc = service.read(ref)
+    const result = service.save(ref, doc.hash, 'Modified information', { sessionId: 'owner' }, 'shared-operation-001')
+    expect(result.commit).toBe('not-required')
+    expect(result.changes.some(part => part.removed && part.value.includes('OriginalText'))).toBe(true)
+    expect(service.saved(ref, result.document.hash, result.operationId, 'owner').changes).toEqual(result.changes)
+    expect(() => service.saved(ref, result.document.hash, result.operationId, 'other')).toThrow(/current session/)
+    expect(() => service.saved(ref, doc.hash, result.operationId, 'owner')).toThrow(/changed/)
+  })
+})
+
+async function serve(
+  followup = vi.fn(),
+  indexing?: BookIndexManager,
+  editorRequests = new EditorRequestHub(),
+  policy?: { resolve(): { workspaceRoot: string } },
+  workingDirectory?: { get(): string },
+  workspaceFiles?: { scopeOf(id: string, signal: AbortSignal): Promise<unknown> },
+) {
+  const agent = {
+    id: 'main', status: 'idle' as string, session: { header: { cwd: root } }, followup,
+    ctx: { get: (name: string) => name === 'sandboxPolicy' ? policy : name === 'workingDirectory' ? workingDirectory : undefined },
+  }
+  const child = { ...agent, id: 'child', session: { header: { cwd: root, origin: 'subagent' } } }
+  const runtime: StudyWebRuntime = {
+    agents: { get: id => id === 'main' ? agent : id === 'child' ? child : undefined },
+    get: name => name === 'workspaceFiles' ? workspaceFiles : undefined,
+  }
+  const handler = createStudyHandler(runtime, indexing, undefined, editorRequests)
+  const base = 'http://127.0.0.1'
+  const post = async (method: string, input: object, headers: Record<string, string> = {}) => {
+    const response = await handler(new Request(base + STUDY_API_PATH + method, { method: 'POST', headers: {
+      'x-webnovel-request': '1', 'content-type': 'application/json', ...headers,
+    }, body: JSON.stringify({ sessionId: 'main', ...input }) }))
+    return { status: response.status, body: await response.json() as { ok: boolean; code?: string; value: StudySave; error: string } }
+  }
+  return { post, followup, handler, agent, editorRequests }
+}
+
+describe('Study room that has been certified by the host Fetch Save and native notification portal', () => {
+  it('Only declare the listening protocol according to the host\'s current file service, and retain the bookshelf when the detection fails.', async () => {
+    const scopeOf = vi.fn()
+      .mockResolvedValueOnce({ sessionId: 'main', roots: [{ host: { kind: 'local' }, rootDir: root }] })
+      .mockResolvedValueOnce({ sessionId: 'main', workspaceRoot: root })
+      .mockResolvedValueOnce({ sessionId: 'main', roots: [{ host: { kind: 'exec-host', id: 'other' }, rootDir: root }] })
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('host unavailable'))
+    const { post } = await serve(undefined, undefined, undefined, undefined, undefined, { scopeOf })
+    for (const expected of ['location', 'path', 'unavailable', 'unavailable', 'unavailable']) {
+      const { status, body } = await post('shelf', { watchProtocol: 'path' })
+      expect(status).toBe(200)
+      expect(body.value).toMatchObject({ watchProtocol: expected, workspace: root, books: expect.any(Array) })
+    }
+    expect(scopeOf).toHaveBeenCalledWith('main', expect.any(AbortSignal))
+    expect(scopeOf).toHaveBeenCalledTimes(5)
+  })
+
+  it('The pre-review is based on the metadata version of the same chapter instead of the file name, and the read-only snapshot does not replace the intra-lock conflict check.', async () => {
+    const { post, followup } = await serve(), service = new StudyService(root)
+    const directory = 'Draft area/draft/volume01-Beginning', ref = { space: 'book:fog', path: `${directory}/manuscript12.md` }
+    const original = serializeDocument({ Version: 5, Role: 'Draft', Selected: false, FidelityRisk: ['Need to check'] }, 'My alternative draft')
+    const target = put(`Fog Harbor/${ref.path}`, original)
+    put('Fog Harbor/Draft area/draft/volume01-Others/manuscript1.md', serializeDocument({ Version: 99 }, 'Other chapters'))
+    const higher = put(`Fog Harbor/${directory}/manuscript2.md`, serializeDocument({ Version: 5, Role: 'Draft' }, 'The same version is not an updated version'))
+    const { body, hash } = service.read(ref)
+    const check = () => post('draft-review-status', { ref, hash })
+    expect((await check()).body.value).toEqual({ eligible: true })
+    fs.writeFileSync(higher, serializeDocument({ Version: 6, Role: 'Draft' }, 'New version to be released later'))
+    const before = fs.readdirSync(path.dirname(target))
+    expect((await check()).body.value).toEqual({ eligible: false, reason: expect.stringMatching(/There is an updated version/) })
+    const result = await post('save', { ref, hash, body, submitForReview: true, operationId: 'late-review-operation' })
+    expect(result.status).toBe(409)
+    expect(fs.readFileSync(target, 'utf8')).toBe(original)
+    expect(fs.readdirSync(path.dirname(target))).toEqual(before)
+    expect(followup).not.toHaveBeenCalled()
+    fs.unlinkSync(higher)
+    expect((await check()).body.value).toEqual({ eligible: true })
+    expect((await post('draft-review-status', { ref, hash: 'old file hash' })).body.value).toMatchObject({ eligible: false })
+  })
+
+  it('The pre-examination for review will continue to be authorized by the study room, and the entrance will not be opened for multiple manuscripts waiting for review and those that have been archived.', async () => {
+    const { post } = await serve(), service = new StudyService(root)
+    const directory = 'Draft area/draft/volume01-Beginning', ref = { space: 'book:fog', path: `${directory}/manuscript3.md` }
+    put(`Fog Harbor/${ref.path}`, serializeDocument({ Version: 3, Role: 'Draft' }, 'alternative'))
+    const hash = service.read(ref).hash
+    expect((await post('draft-review-status', { ref, hash, sessionId: 'child' })).status).toBe(400)
+    const misplaced = { space: ref.space, path: 'Draft area/draft/Not returned to chapter/manuscript1.md' }
+    put(`Fog Harbor/${misplaced.path}`, serializeDocument({ Version: 1, Role: 'Draft' }, 'Unreturned chapter manuscript'))
+    expect(service.draftReviewStatus(misplaced, service.read(misplaced).hash)).toMatchObject({ eligible: false, reason: 'Unable to determine which chapter the draft belongs to' })
+    put(`Fog Harbor/${directory}/manuscript2.md`, serializeDocument({ Version: 2, Role: 'ManuscriptToBeReviewed' }, 'Another manuscript for review'))
+    expect(service.draftReviewStatus(ref, hash)).toMatchObject({ eligible: false, reason: expect.stringContaining('The manuscript to be reviewed is not unique') })
+    put('Fog Harbor/Finalize/volume01/0001-Beginning.md', serializeDocument({ Status: 'Finalized' }, 'Finalize'))
+    expect(service.draftReviewStatus(ref, hash)).toMatchObject({ eligible: false, reason: expect.stringContaining('Leave a file') })
+  })
+
+  it('Ordinary saving retains alternative risks, and only Boolean confirmation can send uncorrected text for review.', async () => {
+    const { post } = await serve(), service = new StudyService(root)
+    const pathPrefix = 'Draft area/draft/volume01-Beginning/', space = 'book:fog', ref = { space, path: pathPrefix + 'manuscript2.md' }
+    put(`Fog Harbor/${ref.path}`, serializeDocument({ Version: 2, Role: 'Draft', Selected: false, FidelityRisk: ['Check ferry tickets'] }, 'alternative manuscript'))
+    const saved = await post('save', { ref, hash: service.read(ref).hash, body: 'Alternative new manuscript', operationId: 'alternate-save-0001' })
+    expect(saved.body.value).toMatchObject({ document: { badge: 'alternative draft', reviewRisks: ['Check ferry tickets'] },
+      pendingDraftPath: pathPrefix + 'manuscript1.md', route: expect.stringContaining(pathPrefix + 'manuscript1.md') })
+    const { document } = saved.body.value
+    const send = { ref: document.ref, hash: document.hash, body: document.body, operationId: 'alternate-send-0001' }
+    expect((await post('save', { ...send, submitForReview: 'true' })).body).toMatchObject({ ok: false, code: 'invalid-document' })
+    expect(service.read({ space, path: pathPrefix + 'manuscript1.md' }).badge).toBe('ManuscriptToBeReviewed')
+    const promoted = await post('save', { ...send, submitForReview: true })
+    expect(promoted.body.value).toMatchObject({ changed: true, document: { badge: 'ManuscriptToBeReviewed', reviewRisks: [] } })
+    expect(service.read({ space, path: pathPrefix + 'manuscript1.md' }).badge).toBe('alternative draft')
+  })
+
+  it('Workspace switching rejects missing paths and old buffers, allowing only the current path (overwriting saves, retrying commits, and notifications)', async () => {
+    const linked = path.join(root, 'another workspace')
+    const ref = { space: 'book:fog', path: 'work contract/contract.md' }
+    const original = new StudyService(root).read(ref)
+    put(path.join('another workspace', 'Fog Harbor', ref.path), fs.readFileSync(original.absolutePath, 'utf8'))
+    let active = linked
+    const followup = vi.fn().mockImplementationOnce(() => { throw new Error('queue unavailable') })
+    const { post } = await serve(followup, undefined, undefined, { resolve: () => ({ workspaceRoot: active }) })
+    const next = new StudyService(linked).read(ref)
+    expect(next.hash).toBe(original.hash)
+    const save = (expectedPath: string | undefined, operationId: string) => post('save', {
+      ref, ...(expectedPath === undefined ? {} : { expectedPath }), hash: original.hash, body: 'Modifications to the new working tree', operationId, cwd: root,
+    })
+    // 1. Missing expectedPath is rejected on hosts that can switch workspace roots.
+    const missingSave = await save(undefined, 'missing-expected-path')
+    expect(missingSave.status).toBe(400)
+    expect(missingSave.body.code).toBe('invalid-document')
+    expect(new StudyService(linked).read(ref).hash).toBe(original.hash)
+    // 2. Stale expectedPath from the previous workspace is rejected even when hash matches.
+    const staleSave = await save(original.absolutePath, 'stale-workspace-buffer')
+    expect(staleSave.status).toBe(409)
+    expect(staleSave.body.code).toBe('conflict')
+    expect(new StudyService(linked).read(ref).hash).toBe(original.hash)
+    // 3. Matching current expectedPath succeeds.
+    const okSave = await save(next.absolutePath, 'save-current-workspace')
+    expect(okSave.status).toBe(200)
+    expect(new StudyService(linked).read(ref).body).toContain('Modifications to the new working tree')
+    const savedDoc = okSave.body.value.document
+    // Same 3-way identity guard applies to retry-commit and notify.
+    const missingRetry = await post('retry-commit', { ref, hash: savedDoc.hash, operationId: okSave.body.value.operationId })
+    expect(missingRetry.status).toBe(400)
+    expect(missingRetry.body.code).toBe('invalid-document')
+    const staleRetry = await post('retry-commit', { ref, expectedPath: original.absolutePath, hash: savedDoc.hash, operationId: okSave.body.value.operationId })
+    expect(staleRetry.status).toBe(409)
+    expect(staleRetry.body.code).toBe('conflict')
+    const currentRetry = await post('retry-commit', { ref, expectedPath: savedDoc.absolutePath, hash: savedDoc.hash, operationId: okSave.body.value.operationId })
+    expect(currentRetry.status).toBe(200)
+
+    const missingNotify = await post('notify', { ref, hash: savedDoc.hash, operationId: okSave.body.value.operationId })
+    expect(missingNotify.status).toBe(400)
+    expect(missingNotify.body.code).toBe('invalid-document')
+    const staleNotify = await post('notify', { ref, expectedPath: original.absolutePath, hash: savedDoc.hash, operationId: okSave.body.value.operationId })
+    expect(staleNotify.status).toBe(409)
+    expect(staleNotify.body.code).toBe('conflict')
+    const currentNotify = await post('notify', { ref, expectedPath: savedDoc.absolutePath, hash: savedDoc.hash, operationId: okSave.body.value.operationId })
+    expect(currentNotify.status).toBe(200)
+    expect(currentNotify.body.value.notification).toBe('delivered')
+
+    active = root
+    const restored = await post('read', { ref })
+    expect(restored.body.value).toMatchObject({ absolutePath: original.absolutePath, hash: original.hash })
+
+    // workingDirectory-backed alpha.4 sessions (without sandboxPolicy) also require expectedPath.
+    const wdServed = await serve(vi.fn(), undefined, undefined, undefined, { get: () => root })
+    expect((await wdServed.post('save', { ref, hash: original.hash, body: 'No path can be written', operationId: 'wd-missing-workspace-path' })).status).toBe(400)
+    expect((await wdServed.post('save', { ref, expectedPath: next.absolutePath, hash: original.hash, body: 'Old paths must not be written to', operationId: 'wd-stale-workspace-path' })).status).toBe(409)
+    expect((await wdServed.post('save', { ref, expectedPath: original.absolutePath, hash: original.hash, body: 'Current path allows writing', operationId: 'wd-current-workspace-path' })).status).toBe(200)
+  })
+  it('After the execution host is switched to the remote machine, it cannot read or write the local manuscript with the same path. It will be restored after switching back to the local machine.', async () => {
+    let remote = false
+    const directories = { get: () => root, host: () => remote ? { id: 'remote', cwd: root } : undefined }
+    const policy = { resolve: () => ({ workspaceRoot: root }) }
+    const { post, followup } = await serve(vi.fn(), undefined, undefined, policy, directories)
+    const ref = { space: 'book:fog', path: 'work contract/contract.md' }
+    const original = new StudyService(root).read(ref)
+    expect((await post('read', { ref })).status).toBe(200)
+    remote = true
+    for (const method of ['shelf', 'resolve', 'read', 'save']) {
+      const response = await post(method, { ref, path: original.absolutePath, expectedPath: original.absolutePath,
+        hash: original.hash, body: 'Do not overwrite native files', operationId: 'remote-host-save' })
+      expect(response.status, method).toBe(400)
+      expect(response.body.error).toContain('remote host')
+    }
+    expect(followup).not.toHaveBeenCalled()
+    remote = false
+    const restored = await post('read', { ref })
+    expect(restored.status).toBe(200)
+    expect(restored.body.value).toMatchObject({ hash: original.hash, body: original.body })
+  })
+  it('rc.3NorootstimeOnly accept exactsurviveofOrdinarysession,OrdinaryforkDon\'t pressparentSessionFalse rejection', async () => {
+    const main = { id: 'main', session: { header: { cwd: root } }, followup: vi.fn() }
+    const child = { ...main, id: 'child', session: { header: { cwd: root, origin: 'subagent' } } }
+    const fork = { ...main, id: 'fork', session: { header: { cwd: root, parentSession: 'main' } } }
+    const agents = new Map([['main', main], ['child', child], ['fork', fork], ['alias', main]])
+    const handler = createStudyHandler({ agents: { get: id => agents.get(id) } })
+    for (const [sessionId, expected] of [['main', 200], ['fork', 200], ['child', 400], ['missing', 400], ['alias', 400]] as const) {
+      const response = await handler(new Request('http://127.0.0.1' + STUDY_API_PATH + 'shelf', { method: 'POST',
+        headers: { 'x-webnovel-request': '1', 'content-type': 'application/json' }, body: JSON.stringify({ sessionId }) }))
+      expect(response.status, sessionId).toBe(expected)
+    }
+    expect(main.followup).not.toHaveBeenCalled()
+  })
+  it('#167 saveNotificationYesCheckCompleteArticlepieces,SubmitsuccesswithfailedNoCan mixforsupplementwriteSetplan', async () => {
+    const { post, followup } = await serve()
+    const ref = { space: 'book:fog', path: 'work contract/contract.md' }
+    const doc = new StudyService(root).read(ref)
+    const response = await post('save', { ref, hash: doc.hash, body: doc.body.trimEnd() + '.\n', operationId: 'issue-167-punctuation' })
+    expect(response.status).toBe(200)
+    expect(new StudyService(root).read(ref).body).toContain('Fog Harbor.')
+    const notification = JSON.stringify(followup.mock.calls[0])
+    expect(followup.mock.calls[0]?.[0].source).toMatchObject({ kind: 'plugin:webnovel', form: 'notice', summary: 'Fog Harbor · contract.md saved;Submit for retry;Please check the main control for this modification' })
+    expect(followup.mock.calls[0]?.[0].content).toEqual([{ type: 'text', text: savedMessage(response.body.value) }])
+    expect(notification).toContain('This save processing is completed')
+    expect(notification).toContain('No automatic window rolling')
+    expect(response.body.value.route).toContain('Check and report')
+    expect(savedMessage({ ...response.body.value, commit: 'saved', commitError: undefined })).toContain('No additional submission required')
+    expect(savedMessage({ ...response.body.value, commit: 'failed', commitError: 'index locked' })).toContain('Editor retries submission')
+  })
+
+  it('Index control follows the authentication and main session scope, and does not accept client-specified root directories or unknown operations.', async () => {
+    const indexing = new BookIndexManager({ getProvider: () => undefined })
+    try {
+      const { post } = await serve(vi.fn(), indexing)
+      expect((await post('index-control', { space: 'book:fog', action: 'enable', sessionId: 'child' })).status).toBe(400)
+      expect((await post('index-status', { space: 'shared' })).status).toBe(400)
+      expect((await post('index-control', { space: 'book:fog', action: 'invalid' })).status).toBe(400)
+      const paused = await post('index-control', { space: 'book:fog', action: 'pause', cwd: 'C:/outside', root: 'C:/outside' })
+      expect(paused.status).toBe(200)
+      expect(paused.body.value).toMatchObject({ bookId: 'fog', phase: 'paused', paused: true, recipientSession: 'main' })
+      expect(fs.existsSync(path.join(root, 'Fog Harbor/.webnovel/finalized-search-state.json'))).toBe(true)
+      expect(fs.existsSync(path.join(root, 'long night/.webnovel/finalized-search-state.json'))).toBe(false)
+    } finally { await indexing.close() }
+  })
+  it('receiveAlreadyCertificationoftablenoodlesRequest,Stillrequestbusinesslogoand JSON Format', async () => {
+    const { post } = await serve()
+    expect((await post('shelf', {})).status).toBe(200)
+    expect((await post('shelf', {}, { 'x-webnovel-request': '' })).status).toBe(403)
+    expect((await post('shelf', {}, { 'content-type': 'text/plain' })).status).toBe(400)
+  })
+  it('Canceled and over-limit requests will not be saved.', async () => {
+    const { handler, followup } = await serve()
+    const headers = { 'x-webnovel-request': '1', 'content-type': 'application/json' }
+    const abort = new AbortController(); abort.abort()
+    const canceled = await handler(new Request('http://127.0.0.1' + STUDY_API_PATH + 'save', { method: 'POST', headers, signal: abort.signal, body: '{}' }))
+    expect(canceled.status).toBe(400)
+    const oversized = await handler(new Request('http://127.0.0.1' + STUDY_API_PATH + 'save', { method: 'POST', headers, body: ' '.repeat(8 * 1024 * 1024 + 1) }))
+    expect(oversized.status).toBe(400)
+    expect(await oversized.text()).toContain('8 MiB')
+    expect(followup).not.toHaveBeenCalled()
+  })
+  it('Only accept true roots Agent,rejectsonlevelorarbitraryclient cwd', async () => {
+    const { post } = await serve()
+    expect((await post('shelf', { sessionId: 'child' })).status).toBe(400)
+    const response = await post('shelf', { cwd: 'C:/outside' })
+    expect(response.status).toBe(200)
+    expect(JSON.stringify(response.body)).toContain(root.replace(/\\/g, '\\\\'))
+  })
+  it('After saving, send the complete native message. Retry with the same number will only result in one copy of the message.', async () => {
+    const { post, followup } = await serve()
+    const input = { ref: { space: 'shared', path: 'knowledge base/Notes.md' }, hash: documentHash(fs.readFileSync(path.join(root, 'study room/knowledge base/Notes.md'), 'utf8')), body: 'Saved real information', operationId: 'http-operation-001' }
+    const response = await post('save', input)
+    expect(response.status).toBe(200)
+    expect(response.body.value.notification).toBe('delivered')
+    expect(JSON.stringify(followup.mock.calls[0])).toContain('Saved real information')
+    expect(JSON.stringify(followup.mock.calls[0])).toContain('plugin')
+    expect((await post('save', input)).status).toBe(200)
+    expect(followup).toHaveBeenCalledTimes(1)
+  })
+  it('Separate notification failures from successful saves, and retry with the original differences.', async () => {
+    const followup = vi.fn().mockImplementationOnce(() => { throw new Error('queue unavailable') })
+    const { post } = await serve(followup)
+    const ref = { space: 'shared', path: 'knowledge base/Notes.md' }
+    const hash = new StudyService(root).read(ref).hash
+    const response = await post('save', { ref, hash, body: 'Author changes', operationId: 'http-operation-002' })
+    expect(response.body.value.notification).toBe('failed')
+    expect(new StudyService(root).read(ref).body).toContain('Author changes')
+    const retried = await post('notify', { ref, hash: response.body.value.document.hash, operationId: response.body.value.operationId })
+    expect(retried.body.value.notification).toBe('delivered')
+    expect(JSON.stringify(followup.mock.calls.at(-1))).toContain('OriginalText')
+    expect(JSON.stringify(followup.mock.calls.at(-1))).toContain('Author changes')
+  })
+  it('Ordinarysessiononlysave,NosendwritingNotification,andreject AI writing', async () => {
+    const followup = vi.fn()
+    const agent = { id: 'main', status: 'idle' as string, session: { header: { cwd: root } }, followup }
+    const runtime: StudyWebRuntime = { agents: { get: () => agent } }
+    const handler = createStudyHandler(runtime, undefined, undefined, new EditorRequestHub(), () => false)
+    const post = async (method: string, input: object) => {
+      const response = await handler(new Request('http://127.0.0.1' + STUDY_API_PATH + method, {
+        method: 'POST',
+        headers: { 'x-webnovel-request': '1', 'content-type': 'application/json' },
+        body: JSON.stringify({ sessionId: 'main', ...input }),
+      }))
+      return { status: response.status, body: await response.json() as { ok: boolean; error?: string; value?: { notification?: string } } }
+    }
+    const ref = { space: 'book:fog', path: 'Draft area/draft/volume01-Beginning/manuscript1.md' }
+    const doc = new StudyService(root).read(ref)
+    const asked = await post('ask', askInput(doc))
+    expect(asked.body.ok).toBe(false)
+    expect(asked.body.error).toContain('writing mode')
+    const contract = { space: 'book:fog', path: 'work contract/contract.md' }
+    const contractDoc = new StudyService(root).read(contract)
+    const saved = await post('save', { ref: contract, hash: contractDoc.hash, body: contractDoc.body.trimEnd() + '.\n', operationId: 'http-operation-003' })
+    expect(saved.body.value?.notification).toBe('not-required')
+    expect(new StudyService(root).read(contract).body).toContain('.')
+    expect(followup).not.toHaveBeenCalled()
+  })
+})
+
+function askInput(doc: { hash: string; ref: { space: string; path: string } }, extra: Record<string, unknown> = {}) {
+  return {
+    requestId: 'polish1', intent: 'polish', dirty: true, ref: doc.ref, hash: doc.hash,
+    selection: { text: 'Text of manuscript to be reviewed', line: 1, before: 'Previous article', after: 'Later text' },
+    ...extra,
+  }
+}
+
+describe('Study Editor Request', () => {
+  it('Inherithead,sessionandLord Agent Verify,sonsessionwithillegalFieldBereject', async () => {
+    const { post, followup } = await serve()
+    const doc = new StudyService(root).read({ space: 'book:fog', path: 'Draft area/draft/volume01-Beginning/manuscript1.md' })
+    expect((await post('ask', askInput(doc), { 'x-webnovel-request': '' })).status).toBe(403)
+    expect((await post('ask', { ...askInput(doc), sessionId: 'child' })).status).toBe(400)
+    expect((await post('suggestions', { requestIds: ['polish1'], sessionId: 'child' })).status).toBe(400)
+    const base = askInput(doc)
+    for (const input of [
+      { ...base, requestId: 'BAD' },
+      { ...base, intent: 'rewrite' },
+      { ...base, intent: 'custom' },
+      { ...base, instruction: 'Ah'.repeat(501) },
+      { ...base, selection: { ...base.selection, text: '' } },
+      { ...base, selection: { ...base.selection, text: 'Ah'.repeat(8001) } },
+      { ...base, selection: { ...base.selection, before: 'Ah'.repeat(401) } },
+      { ...base, selection: { ...base.selection, line: 0 } },
+      { ...base, dirty: 'yes' },
+    ]) expect((await post('ask', input)).status).toBe(400)
+    const continued = await post('ask', { ...base, requestId: 'cont001', intent: 'continue', selection: { text: '', line: 2, before: 'Go here', after: '' } })
+    expect(continued.status).toBe(200)
+    expect(followup).toHaveBeenCalledTimes(1)
+  })
+
+  it('Hash inconsistent return 409,Read-only documents only allow review', async () => {
+    const { post, followup, editorRequests, agent } = await serve()
+    const doc = new StudyService(root).read({ space: 'book:fog', path: 'Draft area/draft/volume01-Beginning/manuscript1.md' })
+    const stale = await post('ask', askInput(doc, { hash: '0'.repeat(64) }))
+    expect(stale.status).toBe(409)
+    expect(stale.body.code).toBe('conflict')
+    expect(stale.body.error).toContain('Disk version has changed')
+    expect(followup).not.toHaveBeenCalled()
+    expect(editorRequests.view(agent, ['polish1']).items[0]?.state).toBe('unknown')
+    put('Fog Harbor/Finalize/volume01/0001-Beginning.md', serializeDocument({ Role: 'Finalized', Version: 1 }, 'Text that has been archived'))
+    const frozen = new StudyService(root).read({ space: 'book:fog', path: 'Finalize/volume01/0001-Beginning.md' })
+    const write = await post('ask', askInput(frozen, { selection: { text: 'Text that has been archived', line: 1, before: '', after: '' } }))
+    expect(write.status).toBe(400)
+    expect(write.body.error).toContain('Read-only documents only allow review')
+    const review = await post('ask', askInput(frozen, { requestId: 'review1', intent: 'review', selection: { text: 'Text that has been archived', line: 1, before: '', after: '' } }))
+    expect(review.status).toBe(200)
+    expect(followup).toHaveBeenCalledTimes(1)
+  })
+
+  it('followup failedtimereturnrollRequest,sameNo.Yestoheavynewsendfrom', async () => {
+    const followup = vi.fn(() => { throw new Error('queue unavailable') })
+    const { post, editorRequests, agent } = await serve(followup)
+    const doc = new StudyService(root).read({ space: 'book:fog', path: 'Draft area/draft/volume01-Beginning/manuscript1.md' })
+    const failed = await post('ask', askInput(doc))
+    expect(failed.status).toBe(400)
+    expect(failed.body.error).toContain('The master did not receive the request')
+    expect(editorRequests.view(agent, ['polish1']).items[0]?.state).toBe('unknown')
+    followup.mockImplementation(() => undefined)
+    expect((await post('ask', askInput(doc))).status).toBe(200)
+  })
+
+  it('Max per session 8 pending requests', async () => {
+    const { post, followup } = await serve()
+    const doc = new StudyService(root).read({ space: 'book:fog', path: 'Draft area/draft/volume01-Beginning/manuscript1.md' })
+    for (let index = 0; index < 8; index++) {
+      const response = await post('ask', askInput(doc, { requestId: `p${String(index).padStart(5, '0')}` }))
+      expect(response.status).toBe(200)
+    }
+    const overflow = await post('ask', askInput(doc, { requestId: 'pextra' }))
+    expect(overflow.status).toBe(400)
+    expect(overflow.body.error).toContain('Pending request reached 8')
+    expect(followup).toHaveBeenCalledTimes(8)
+  })
+
+  it('Poll to see queued, processing, replied, unanswered and canceled', async () => {
+    const events: { type: string; data: object }[] = []
+    const followup = vi.fn((message: object) => {
+      events.push({ type: 'turn/start', data: { turn: 1 } })
+      events.push({ type: 'user/message', data: message })
+    })
+    const editorRequests = new EditorRequestHub()
+    const agent = {
+      id: 'main', status: 'running',
+      session: { header: { cwd: root }, get seq() { return events.length }, eventAt: (seq: number) => events[seq] },
+      followup,
+    }
+    const runtime: StudyWebRuntime = { agents: { get: id => id === 'main' ? agent : undefined } }
+    const handler = createStudyHandler(runtime, undefined, undefined, editorRequests)
+    const post = async (method: string, input: object) => {
+      const response = await handler(new Request('http://127.0.0.1' + STUDY_API_PATH + method, {
+        method: 'POST', headers: { 'x-webnovel-request': '1', 'content-type': 'application/json' },
+        body: JSON.stringify({ sessionId: 'main', ...input }),
+      }))
+      return { status: response.status, body: await response.json() as { ok: boolean; error: string; value: { requestId?: string; busy?: boolean; items?: { requestId: string; state: string; reply?: { kind: string; text?: string } }[] } } }
+    }
+    const doc = new StudyService(root).read({ space: 'book:fog', path: 'Draft area/draft/volume01-Beginning/manuscript1.md' })
+    followup.mockImplementationOnce(() => undefined)
+    const queued = await post('ask', askInput(doc))
+    expect(queued.body.value).toMatchObject({ requestId: 'polish1', busy: true })
+    expect((await post('suggestions', { requestIds: ['polish1', 'missing'] })).body.value.items).toEqual([
+      { requestId: 'polish1', state: 'queued' }, { requestId: 'missing', state: 'unknown' },
+    ])
+    followup.mockImplementation((message: object) => {
+      events.push({ type: 'turn/start', data: { turn: 1 } })
+      events.push({ type: 'user/message', data: message })
+    })
+    expect((await post('ask', askInput(doc, { requestId: 'work001' }))).status).toBe(200)
+    expect((await post('suggestions', { requestIds: ['work001'] })).body.value.items?.[0]?.state).toBe('working')
+    const source = followup.mock.calls.at(-1)?.[0] as { source?: { kind?: string; requestId?: string }; content?: { text?: string }[] }
+    expect(source.source).toEqual({ kind: EDITOR_REQUEST_SOURCE, requestId: 'work001' })
+    expect(source.content?.[0]?.text).toContain('please call novel_editor_suggest(requestId=work001)')
+    expect(source.content?.[0]?.text).toContain('Do not rewrite the file directly')
+    const suggest = createNovelTools({
+      workspaceRoot: () => { throw new Error('Bookstore should not be read') },
+      bookRootOfBookId: () => { throw new Error('Bookstore should not be read') },
+      editorRequests,
+    }).find(tool => tool.name === 'novel_editor_suggest')!
+    expect(await suggest.execute({ requestId: 'work001', kind: 'replace', text: 'Corrected text.', note: 'More stable.' }, { agent })).toMatchObject({ ok: true, delivered: true })
+    expect((await post('suggestions', { requestIds: ['work001'] })).body.value.items?.[0]).toMatchObject({ state: 'replied', reply: { kind: 'replace', text: 'Corrected text.' } })
+    expect((await post('ask', askInput(doc, { requestId: 'rev001', intent: 'review' }))).status).toBe(200)
+    expect(await suggest.execute({ requestId: 'rev001', kind: 'comments', comments: [{ quote: 'Text of manuscript to be reviewed', note: 'You can be more specific.' }] }, { agent })).toMatchObject({ ok: true })
+    expect((await post('suggestions', { requestIds: ['rev001'] })).body.value.items?.[0]?.reply).toMatchObject({ kind: 'comments' })
+    expect((await post('ask', askInput(doc, { requestId: 'mute01' }))).status).toBe(200)
+    events.push({ type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } })
+    expect((await post('suggestions', { requestIds: ['mute01', 'work001'] })).body.value.items?.map(item => item.state)).toEqual(['unanswered', 'replied'])
+    expect((await post('ask', askInput(doc, { requestId: 'cancel1' }))).status).toBe(200)
+    expect((await post('ask-cancel', { requestIds: ['cancel1', 'missing'] })).body.value.items).toEqual([
+      { requestId: 'cancel1', state: 'cancelled' }, { requestId: 'missing', state: 'unknown' },
+    ])
+    expect(await suggest.execute({ requestId: 'cancel1', kind: 'replace', text: 'Should not be written.' }, { agent })).toMatchObject({ ok: false, reason: expect.stringContaining('The author has canceled') })
+  })
+
+  it('Save and notify retry only lists replaced or inserted ones that have been replied to in this session', async () => {
+    const followup = vi.fn().mockImplementationOnce(() => { throw new Error('queue unavailable') })
+    const { post, agent, editorRequests } = await serve(followup)
+    const ref = { space: 'shared', path: 'knowledge base/Notes.md' }
+    const doc = new StudyService(root).read(ref)
+    const base = {
+      dirty: false, hash: doc.hash, ref: doc.ref,
+      document: { owner: doc.owner, path: doc.ref.path, space: doc.ref.space, version: doc.version, absolutePath: doc.absolutePath },
+      selection: { text: 'Original text.', line: 1, before: '', after: '' },
+    }
+    editorRequests.open(agent, { ...base, requestId: 'kept01', intent: 'polish' })
+    editorRequests.reply(agent, 'kept01', { kind: 'replace', text: 'Revised original text.' })
+    editorRequests.open(agent, { ...base, requestId: 'cmt001', intent: 'review' })
+    editorRequests.reply(agent, 'cmt001', { kind: 'comments', comments: [{ quote: 'Original text.', note: 'Awkward' }] })
+    editorRequests.open(agent, { ...base, requestId: 'ins001', intent: 'continue', ref: { space: doc.ref.space, path: 'Others.md' } })
+    editorRequests.reply(agent, 'ins001', { kind: 'insert', text: 'Continue the previous sentence.' })
+    const other = { session: {} }
+    editorRequests.open(other, { ...base, requestId: 'other1', intent: 'polish' })
+    editorRequests.reply(other, 'other1', { kind: 'replace', text: 'His conversational sentences.' })
+    const accepted = ['kept01', 'cmt001', 'ins001', 'other1', 'forged1']
+    const saved = await post('save', { ref, hash: doc.hash, body: 'Information modified by the author.', operationId: 'editor-save-0001', accepted })
+    expect(saved.body.value.notification).toBe('failed')
+    const first = JSON.stringify(followup.mock.calls[0])
+    expect(first).toContain('This change includes 1 atAuthorinEditorinLord of adoptioncontrolSuggestions(#kept01)')
+    expect(first).not.toContain('cmt001')
+    expect(first).not.toContain('ins001')
+    expect(first).not.toContain('other1')
+    expect(first).not.toContain('forged1')
+    const retried = await post('notify', { ref, hash: saved.body.value.document.hash, operationId: saved.body.value.operationId, accepted })
+    expect(retried.body.value.notification).toBe('delivered')
+    const second = JSON.stringify(followup.mock.calls[1])
+    expect(second).toContain('This change includes 1 atAuthorinEditorinLord of adoptioncontrolSuggestions(#kept01)')
+    expect(second).not.toContain('forged1')
+    expect((await post('notify', { ref, hash: saved.body.value.document.hash, operationId: saved.body.value.operationId, accepted: ['forged1'] })).body.value.notification).toBe('delivered')
+    expect(followup).toHaveBeenCalledTimes(2)
+    expect(savedMessage({ ...saved.body.value, commit: 'not-required' }, undefined, ['kept01'])).toContain('#kept01')
+    expect(savedMessage({ ...saved.body.value, commit: 'not-required' })).not.toContain('Lord of adoption Agent Suggestions')
+  })
+
+  it('After a new manuscript is generated between two saves, the last acceptance number will still be entered into the save notification.', async () => {
+    const { post, followup, agent, editorRequests } = await serve()
+    const ref = { space: 'book:fog', path: 'Draft area/draft/volume01-Beginning/manuscript1.md' }
+    const doc = new StudyService(root).read(ref)
+    const base = {
+      dirty: false, hash: doc.hash, ref: doc.ref,
+      document: { owner: doc.owner, path: doc.ref.path, space: doc.ref.space, version: doc.version, absolutePath: doc.absolutePath },
+      selection: { text: 'Text of manuscript to be reviewed', line: 1, before: '', after: '' },
+    }
+    editorRequests.open(agent, { ...base, requestId: 'move01', intent: 'polish' })
+    editorRequests.reply(agent, 'move01', { kind: 'replace', text: 'Adopted for the first time.' })
+    editorRequests.open(agent, { ...base, requestId: 'move02', intent: 'polish' })
+    editorRequests.reply(agent, 'move02', { kind: 'replace', text: 'Second adoption.' })
+    const otherRef = { space: 'book:fog', path: 'work contract/contract.md' }
+    const otherDoc = new StudyService(root).read(otherRef)
+    editorRequests.open(agent, {
+      ...base, requestId: 'stay01', intent: 'polish', ref: otherDoc.ref,
+      document: { owner: otherDoc.owner, path: otherDoc.ref.path, space: otherDoc.ref.space, version: otherDoc.version, absolutePath: otherDoc.absolutePath },
+    })
+    editorRequests.reply(agent, 'stay01', { kind: 'replace', text: 'other documents.' })
+    const otherAgent = { session: {} }
+    editorRequests.open(otherAgent, { ...base, requestId: 'else01', intent: 'polish' })
+    editorRequests.reply(otherAgent, 'else01', { kind: 'replace', text: 'He talks.' })
+    const first = await post('save', { ref, hash: doc.hash, body: 'The text of the first save.', operationId: 'editor-move-0001', accepted: ['move01'] })
+    expect(first.status, first.body.error).toBe(200)
+    expect(first.body.value.previousPath).toBe(doc.ref.path)
+    expect(first.body.value.document.ref.path).not.toBe(doc.ref.path)
+    const firstNotice = JSON.stringify(followup.mock.calls.at(-1))
+    expect(firstNotice).toContain('#move01')
+    expect(firstNotice).not.toContain('#move02')
+    const next = first.body.value.document
+    expect(editorRequests.acceptedFor(agent, ['move02'], next.ref)).toEqual(['move02'])
+    expect(editorRequests.acceptedFor(agent, ['move02'], doc.ref)).toEqual([])
+    const second = await post('save', {
+      ref: next.ref, hash: next.hash, body: 'The text of the second save.', operationId: 'editor-move-0002',
+      accepted: ['move02', 'stay01', 'else01', 'forged1'],
+    })
+    expect(second.status).toBe(200)
+    const secondNotice = JSON.stringify(followup.mock.calls.at(-1))
+    expect(secondNotice).toContain('AuthorinEditorinLord of adoptioncontrolSuggestions(#move02)')
+    expect(secondNotice).not.toContain('#stay01')
+    expect(secondNotice).not.toContain('#else01')
+    expect(secondNotice).not.toContain('#forged1')
+    expect(editorRequests.acceptedFor(agent, ['stay01'], otherDoc.ref)).toEqual(['stay01'])
+    expect(editorRequests.acceptedFor(otherAgent, ['else01'], doc.ref)).toEqual(['else01'])
+    expect(editorRequests.acceptedFor(agent, ['else01'], doc.ref)).toEqual([])
+  })
+})
